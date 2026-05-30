@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À propos — Institut IMIP Kénitra</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+  <style>
+    .page-hero {
+      position: relative;
+      min-height: 600px;
+      background:
+        url("heroapropos.png") center 32% / cover no-repeat;
+      align-items: stretch;
+    }
+    .page-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0));
+      pointer-events: none;
+    }
+    .ph-left, .ph-right { position: relative; z-index: 1; }
+    .ph-title, .ph-sub { color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+    .ph-badge { box-shadow: 0 18px 34px rgba(0,0,0,0.2); }
+
+    /* Mission split */
+    .mission-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    }
+    .mission-left {
+      background: var(--navy); padding: 3.5rem 3rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .mission-right {
+      background: var(--burg); padding: 3.5rem 3rem;
+      border-left: 3px solid var(--gold);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .mission-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 26px; color: #fff; margin-bottom: 14px; line-height: 1.2;
+    }
+    .mission-title em { color: var(--gold); font-style: italic; }
+    .mission-text { font-size: 13.5px; color: rgba(255,255,255,0.72); line-height: 1.8; }
+    .mission-text + .mission-text { margin-top: 12px; }
+
+    /* Values */
+    .values-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; }
+    .value-card {
+      background: var(--white); border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.08); padding: 1.75rem 1.5rem;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+      transition: transform .2s;
+    }
+    .value-card:hover { transform: translateY(-3px); }
+    .value-icon {
+      width: 46px; height: 46px; background: var(--navy);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    }
+    .value-title { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .value-desc  { font-size: 13px; color: #555; line-height: 1.7; }
+
+    /* History timeline */
+    .timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+    .timeline::before {
+      content: ''; position: absolute; left: 20px; top: 0; bottom: 0;
+      width: 2px; background: var(--gold);
+    }
+    .tl-item {
+      display: flex; gap: 2rem; padding: 0 0 2.5rem 0; position: relative;
+    }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-dot {
+      width: 42px; height: 42px; background: var(--burg);
+      border: 2px solid var(--gold); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; position: relative; z-index: 1;
+      font-family: 'DM Serif Display', serif; font-size: 11px;
+      color: var(--gold); font-weight: 700; text-align: center; line-height: 1.2;
+    }
+    .tl-content { padding-top: 8px; }
+    .tl-year  { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--burg); font-weight: 700; margin-bottom: 4px; }
+    .tl-title { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+    .tl-desc  { font-size: 13px; color: #555; line-height: 1.65; }
+
+    /* Team */
+    .team-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .team-card {
+      background: var(--white); border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.08);
+      overflow: hidden; text-align: center;
+    }
+    .team-photo {
+      height: 160px; background: var(--navy2);
+      display: flex; align-items: center; justify-content: center;
+      border-bottom: 3px solid var(--gold);
+    }
+    .team-initials {
+      width: 70px; height: 70px; background: var(--burg);
+      border-radius: 50%; border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--gold);
+    }
+    .team-body { padding: 1.25rem; }
+    .team-name  { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+    .team-role  { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--burg); font-weight: 600; margin-bottom: 8px; }
+    .team-bio   { font-size: 12.5px; color: #666; line-height: 1.6; }
+
+    /* Why IMIP */
+    .why-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1rem; }
+    .why-item {
+      display: flex; gap: 14px; padding: 1.25rem;
+      background: rgba(255,255,255,0.05); border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .why-icon {
+      width: 38px; height: 38px; background: var(--burg);
+      border-radius: 6px; display: flex; align-items: center;
+      justify-content: center; flex-shrink: 0;
+    }
+    .why-title { font-size: 13.5px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .why-desc  { font-size: 12.5px; color: rgba(255,255,255,0.62); line-height: 1.6; }
+
+    /* Partners */
+    .partner-row {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    }
+    .partner-chip {
+      background: var(--cream); border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 5px; padding: 10px 18px;
+      font-size: 13px; font-weight: 600; color: var(--navy);
+      display: flex; align-items: center; gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nb">
+    <img src="imiplogo.png" alt="IMIP Logo" class="site-logo">
+    <div style="display:flex;flex-direction:column;justify-content:center;line-height:1.2;">
+      <div class="bname">IMIP</div>
+      <div class="bsub">Business · Management · Informatique</div>
+    </div>
+  </div>
+  <button class="nav-toggle" onclick="this.nextElementSibling.classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="nl">
+    <a href="index.html"><i class="ti ti-home" style="font-size:12px;vertical-align:-1px"></i> Accueil</a>
+    <a href="formations.html">Formations</a>
+    <a href="technicien-specialise.html">Technicien Spécialisé</a>
+    <a href="licence-professionnelle.html">Licence Pro</a>
+    <a href="master.html">Master</a>
+    <a href="imip.html" class="on">IMIP</a>
+    <a href="contact.html">Contact</a>
+    <a href="pre-inscription.html" class="cta"><i class="ti ti-user-plus" style="font-size:13px"></i> Pré-inscription</a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="ph-left">
+    <div class="hero-box">
+      <div class="ph-breadcrumb">
+      <a href="index.html">Accueil</a>
+      <i class="ti ti-chevron-right" style="font-size:11px"></i>
+      IMIP
+    </div>
+      <h1 class="ph-title">À propos de <em>l'IMIP</em></h1>
+      <p class="ph-sub">Découvrez notre histoire, notre mission et les valeurs qui guident l'Institut privé de business, management et informatique depuis plus de 10 ans à Kénitra.</p>
+    <div class="hero-chips">
+      <span class="hero-chip"><i class="ti ti-world"></i> Réseau FEDE · 44 pays</span>
+      <span class="hero-chip"><i class="ti ti-building"></i> 560 écoles membres</span>
+      <span class="hero-chip"><i class="ti ti-rosette"></i> Établissement accrédité</span>
+      <span class="hero-chip gold"><i class="ti ti-calendar"></i> 60+ ans d'existence FEDE</span>
+    
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a href="formations.html" class="btn-primary"><i class="ti ti-layout-grid" style="font-size:13px"></i> Nos formations</a>
+      <a href="pre-inscription.html" class="btn-outline">Rejoindre l'IMIP</a>
+    </div>
+    </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- CREDENTIALS BAR -->
+<div style="background:var(--navy);border-top:1px solid rgba(212,168,67,0.2);border-bottom:1px solid rgba(212,168,67,0.2);padding:14px 2.5rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap;">
+  <div style="font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.5);font-weight:600;flex-shrink:0;">Accréditations :</div>
+  <div style="display:flex;align-items:center;gap:10px;padding:9px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(212,168,67,0.2);border-radius:6px;">
+    <div style="width:32px;height:32px;background:#981116;border-radius:50%;border:2px solid #c99c42;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-rosette" style="font-size:15px;color:#c99c42"></i></div>
+    <div><div style="font-size:11px;font-weight:700;color:#fff;">Établissement Accrédité</div><div style="font-size:9.5px;color:rgba(255,255,255,0.5);margin-top:1px;">Formation Professionnelle Privée · Maroc</div></div>
+  </div>
+  <div style="width:1px;height:32px;background:rgba(212,168,67,0.2);flex-shrink:0;"></div>
+  <a href="https://www.fede.education" target="_blank" style="display:flex;align-items:center;gap:10px;padding:9px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(212,168,67,0.2);border-radius:6px;text-decoration:none;">
+    <div style="width:32px;height:32px;background:#981116;border-radius:50%;border:2px solid #c99c42;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-world" style="font-size:15px;color:#c99c42"></i></div>
+    <div><div style="font-size:11px;font-weight:700;color:#fff;">Réseau FEDE</div><div style="font-size:9.5px;color:rgba(255,255,255,0.5);margin-top:1px;">560 écoles · 44 pays · Conseil de l'Europe</div></div>
+    <i class="ti ti-external-link" style="font-size:11px;color:#c99c42;opacity:0.6;margin-left:2px"></i>
+  </a>
+</div>
+
+<!-- MISSION SPLIT -->
+<div class="mission-grid">
+  <div class="mission-left">
+    <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:10px">Notre mission</div>
+    <div class="mission-title">Former les cadres <em>de demain</em></div>
+    <p class="mission-text">IMIP a pour mission d'assurer à ses lauréats un savoir leur permettant une intégration rapide et efficace dans la vie active. L'institut a opté pour des programmes sélectifs répondant exhaustivement aux projets du nouveau monde des technologies de l'information.</p>
+    <p class="mission-text">La qualité de la formation dispensée par des enseignants hautement qualifiés amène IMIP à former des lauréats d'une compétence incontestable, non seulement sur le plan technique mais également des compétences linguistiques grâce à l'enseignement intensif des langues étrangères.</p>
+  </div>
+  <div class="mission-right">
+    <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold2);font-weight:600;margin-bottom:10px">Notre vision</div>
+    <div class="mission-title" style="color:#fff">Être <em>la référence</em> au Maroc</div>
+    <p class="mission-text">Devenir l'institut de référence dans la région de Kénitra pour la formation professionnelle dans les domaines du business, du management et de l'informatique, en produisant des diplômés reconnus et recherchés par les entreprises locales et internationales.</p>
+    <p class="mission-text">IMIP s'engage à maintenir un enseignement de qualité, à s'adapter en permanence aux évolutions du marché du travail et à développer des partenariats solides avec le monde de l'entreprise.</p>
+  </div>
+</div>
+
+<!-- VALEURS -->
+<section class="sec sec-cream">
+  <div class="sec-head">
+    <div class="sec-ey burg">Ce qui nous définit</div>
+    <div class="sec-title dark">Nos valeurs</div>
+    <div class="sec-div burg"></div>
+  </div>
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-icon"><i class="ti ti-award" style="font-size:22px;color:#c99c42"></i></div>
+      <div>
+        <div class="value-title">Excellence académique</div>
+        <div class="value-desc">Nous maintenons des standards d'enseignement élevés, avec des programmes constamment mis à jour pour répondre aux exigences actuelles du marché.</div>
+      </div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon"><i class="ti ti-users" style="font-size:22px;color:#c99c42"></i></div>
+      <div>
+        <div class="value-title">Accompagnement humain</div>
+        <div class="value-desc">Chaque étudiant bénéficie d'un suivi personnalisé. Nos équipes pédagogiques et administratives sont disponibles pour soutenir chaque parcours.</div>
+      </div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon"><i class="ti ti-briefcase" style="font-size:22px;color:#c99c42"></i></div>
+      <div>
+        <div class="value-title">Orientation professionnelle</div>
+        <div class="value-desc">Nos formations sont conçues pour préparer directement à l'emploi, avec des stages obligatoires et des interventions de professionnels en exercice.</div>
+      </div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon"><i class="ti ti-language" style="font-size:22px;color:#c99c42"></i></div>
+      <div>
+        <div class="value-title">Ouverture internationale</div>
+        <div class="value-desc">L'enseignement intensif du français et de l'anglais prépare nos lauréats à évoluer dans des environnements professionnels internationaux.</div>
+      </div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon"><i class="ti ti-bulb" style="font-size:22px;color:#c99c42"></i></div>
+      <div>
+        <div class="value-title">Innovation pédagogique</div>
+        <div class="value-desc">Nous intégrons constamment les nouvelles technologies et méthodes pédagogiques pour offrir une expérience d'apprentissage moderne et efficace.</div>
+      </div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon"><i class="ti ti-heart" style="font-size:22px;color:#c99c42"></i></div>
+      <div>
+        <div class="value-title">Engagement sociétal</div>
+        <div class="value-desc">IMIP contribue activement au développement économique de la région de Kénitra en formant des profils qualifiés qui enrichissent le tissu productif local.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY TIMELINE -->
+<section class="sec sec-white">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;">
+    <div>
+      <div class="sec-head">
+        <div class="sec-ey burg">Notre parcours</div>
+        <div class="sec-title dark">L'histoire de l'IMIP</div>
+        <div class="sec-div burg"></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot">J1</div>
+          <div class="tl-content">
+            <div class="tl-year">Fondation</div>
+            <div class="tl-title">Création de l'IMIP</div>
+            <div class="tl-desc">Fondation de l'Institut privé de business & management et informatique à Kénitra, avec pour ambition de former des profils professionnels de qualité.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">DTS</div>
+          <div class="tl-content">
+            <div class="tl-year">Première filière</div>
+            <div class="tl-title">Lancement du DTS</div>
+            <div class="tl-desc">Ouverture de la première promotion du Diplôme de Technicien Spécialisé, accueillie par un fort engouement des bacheliers de la région.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">LP</div>
+          <div class="tl-content">
+            <div class="tl-year">Développement</div>
+            <div class="tl-title">Création de la Licence Pro</div>
+            <div class="tl-desc">Extension de l'offre de formation avec la Licence Professionnelle bac+3, permettant aux étudiants de poursuivre leur parcours au sein de l'IMIP.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">M2</div>
+          <div class="tl-content">
+            <div class="tl-year">Maturité</div>
+            <div class="tl-title">Ouverture du Master</div>
+            <div class="tl-desc">Couronnement du parcours académique avec l'ouverture du programme Master bac+5, faisant de l'IMIP un acteur complet de l'enseignement supérieur.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">10+</div>
+          <div class="tl-content">
+            <div class="tl-year">Aujourd'hui</div>
+            <div class="tl-title">Plus de 500 lauréats formés</div>
+            <div class="tl-desc">L'IMIP compte aujourd'hui plus de 500 lauréats actifs dans le tissu économique marocain, avec un taux d'insertion professionnelle de 90%.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-head">
+        <div class="sec-ey burg">Chiffres clés</div>
+        <div class="sec-title dark">L'IMIP en chiffres</div>
+        <div class="sec-div burg"></div>
+      </div>
+      <div class="g2" style="gap:1rem;margin-bottom:2rem;">
+        <div style="background:var(--navy);border-radius:8px;padding:1.5rem;text-align:center;">
+          <div style="font-family:'DM Serif Display',serif;font-size:36px;color:var(--gold2)">500+</div>
+          <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-top:4px">Lauréats formés</div>
+        </div>
+        <div style="background:var(--burg);border-radius:8px;padding:1.5rem;text-align:center;border:1px solid var(--gold);">
+          <div style="font-family:'DM Serif Display',serif;font-size:36px;color:var(--gold2)">90%</div>
+          <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-top:4px">Taux d'insertion</div>
+        </div>
+        <div style="background:var(--navy);border-radius:8px;padding:1.5rem;text-align:center;">
+          <div style="font-family:'DM Serif Display',serif;font-size:36px;color:var(--gold2)">3</div>
+          <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-top:4px">Filières</div>
+        </div>
+        <div style="background:var(--navy);border-radius:8px;padding:1.5rem;text-align:center;">
+          <div style="font-family:'DM Serif Display',serif;font-size:36px;color:var(--gold2)">10+</div>
+          <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-top:4px">Années</div>
+        </div>
+      </div>
+      <div style="background:var(--cream);border-radius:8px;padding:1.5rem;border-left:4px solid var(--burg);">
+        <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--burg);font-weight:700;margin-bottom:10px">Localisation</div>
+        <p style="font-size:13.5px;color:var(--navy);line-height:1.7;">
+          Rue Houssein Haykal, Résidence Nada 3, Bureau 1<br>
+          <strong>Kénitra</strong>, Maroc<br><br>
+          <i class="ti ti-phone" style="font-size:13px;color:var(--burg);vertical-align:-1px"></i> +212 668 33 14 86<br>
+          <i class="ti ti-mail"  style="font-size:13px;color:var(--burg);vertical-align:-1px"></i> imip.institut@gmail.com
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="sec sec-dark">
+  <div class="sec-head">
+    <div class="sec-ey gold">Notre équipe</div>
+    <div class="sec-title light">L'équipe pédagogique</div>
+    <div class="sec-div gold"></div>
+  </div>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-photo">
+        <div class="team-initials">DG</div>
+      </div>
+      <div class="team-body">
+        <div class="team-name">Direction Générale</div>
+        <div class="team-role">Directeur de l'Institut</div>
+        <div class="team-bio">Pilote la stratégie académique et le développement de l'IMIP depuis sa création, avec une vision centrée sur la qualité et l'insertion professionnelle.</div>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-photo">
+        <div class="team-initials">CP</div>
+      </div>
+      <div class="team-body">
+        <div class="team-name">Corps Professoral</div>
+        <div class="team-role">Enseignants & Formateurs</div>
+        <div class="team-bio">Équipe d'enseignants hautement qualifiés, alliant expertise académique et expérience professionnelle dans les domaines du business, management et informatique.</div>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-photo">
+        <div class="team-initials">SA</div>
+      </div>
+      <div class="team-body">
+        <div class="team-name">Service Administratif</div>
+        <div class="team-role">Scolarité & Accueil</div>
+        <div class="team-bio">Accompagne les étudiants tout au long de leur parcours administratif, des inscriptions à la remise des diplômes, avec disponibilité et professionnalisme.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY IMIP -->
+<section class="sec sec-navy2" style="background:var(--navy2);">
+  <div class="sec-head">
+    <div class="sec-ey gold">Nos atouts</div>
+    <div class="sec-title light">Pourquoi choisir l'IMIP ?</div>
+    <div class="sec-div gold"></div>
+  </div>
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-icon"><i class="ti ti-certificate" style="font-size:20px;color:#efcf86"></i></div>
+      <div>
+        <div class="why-title">Diplômes reconnus</div>
+        <div class="why-desc">Nos diplômes sont accrédités et reconnus par les employeurs au Maroc, garantissant une valeur réelle sur le marché du travail.</div>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon"><i class="ti ti-building" style="font-size:20px;color:#efcf86"></i></div>
+      <div>
+        <div class="why-title">Partenaires entreprises</div>
+        <div class="why-desc">Un réseau de partenaires professionnels qui facilitent les stages et l'insertion des lauréats dès l'obtention de leur diplôme.</div>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon"><i class="ti ti-trending-up" style="font-size:20px;color:#efcf86"></i></div>
+      <div>
+        <div class="why-title">Parcours évolutif</div>
+        <div class="why-desc">Des passerelles entre les filières permettent de progresser du DTS jusqu'au Master sans changer d'établissement.</div>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon"><i class="ti ti-map-pin" style="font-size:20px;color:#efcf86"></i></div>
+      <div>
+        <div class="why-title">Ancré à Kénitra</div>
+        <div class="why-desc">Situé au cœur de Kénitra, l'IMIP est facilement accessible et profondément connecté au tissu économique local de la région.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEDE SECTION -->
+<section class="sec sec-cream" style="border-top:3px solid var(--gold);">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;">
+    <div>
+      <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--burg);font-weight:600;margin-bottom:8px;">Accréditation internationale</div>
+      <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--navy);margin-bottom:12px;">Membre du réseau <em style="color:var(--burg);font-style:italic;">FEDE</em></div>
+      <div style="width:48px;height:3px;background:var(--burg);margin-bottom:20px;"></div>
+      <p style="font-size:13.5px;color:#444;line-height:1.8;margin-bottom:12px;">L'IMIP est membre de la <strong>Fédération Européenne des Écoles (FEDE)</strong>, une Organisation Internationale Non Gouvernementale dotée du statut participatif au Conseil de l'Europe.</p>
+      <p style="font-size:13.5px;color:#444;line-height:1.8;margin-bottom:12px;">La FEDE est forte de <strong>plus de 60 ans d'existence</strong> et d'un réseau de <strong>560 établissements</strong> dans <strong>44 pays</strong>, proposant <strong>170 diplômes</strong> dans 12 filières d'expertise élaborés avec les professionnels.</p>
+      <p style="font-size:13.5px;color:#444;line-height:1.8;margin-bottom:20px;">Choisir l'IMIP, c'est choisir des diplômes reconnus par les acteurs européens, les professionnels et les recruteurs — préparant aux métiers d'aujourd'hui et de demain.</p>
+      <a href="https://www.fede.education" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;padding:11px 20px;border-radius:5px;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">
+        <i class="ti ti-external-link" style="font-size:14px"></i>
+        Visiter fede.education
+      </a>
+
+      <div style="background:var(--cream2);border:1px solid var(--border);border-radius:8px;padding:1.25rem 1.5rem;margin-top:1.25rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+          <span style="font-size:28px;">🇲🇦</span>
+          <div style="width:50px;height:2px;background:linear-gradient(90deg,var(--burg),var(--gold));border-radius:2px;"></div>
+          <span style="font-size:28px;">🇪🇺</span>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:3px;">Commencez au Maroc, continuez en Europe</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.6;">Les étudiants IMIP peuvent poursuivre leur parcours dans l'un des 560 établissements FEDE répartis dans 44 pays en Europe et dans le monde.</div>
+        </div>
+      </div>
+
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+      <div style="background:var(--navy);border-radius:8px;padding:1.5rem;text-align:center;">
+        <div style="font-family:'DM Serif Display',serif;font-size:34px;color:var(--gold2);line-height:1;">60+</div>
+        <div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-top:5px;">Ans d'existence</div>
+      </div>
+      <div style="background:var(--burg);border-radius:8px;padding:1.5rem;text-align:center;border:1px solid rgba(212,168,67,0.3);">
+        <div style="font-family:'DM Serif Display',serif;font-size:34px;color:var(--gold2);line-height:1;">560</div>
+        <div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-top:5px;">Écoles membres</div>
+      </div>
+      <div style="background:var(--navy);border-radius:8px;padding:1.5rem;text-align:center;">
+        <div style="font-family:'DM Serif Display',serif;font-size:34px;color:var(--gold2);line-height:1;">44</div>
+        <div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-top:5px;">Pays représentés</div>
+      </div>
+      <div style="background:var(--navy);border-radius:8px;padding:1.5rem;text-align:center;">
+        <div style="font-family:'DM Serif Display',serif;font-size:34px;color:var(--gold2);line-height:1;">170</div>
+        <div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-top:5px;">Diplômes proposés</div>
+      </div>
+      <div style="background:var(--cream2);border-radius:8px;padding:1.25rem;grid-column:span 2;display:flex;align-items:center;gap:12px;border:1px solid rgba(0,0,0,0.08);">
+        <i class="ti ti-building-bank" style="font-size:28px;color:var(--burg);flex-shrink:0"></i>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--navy);margin-bottom:2px;">Statut Conseil de l'Europe</div>
+          <div style="font-size:12px;color:#555;line-height:1.5;">Organisation Internationale Non Gouvernementale dotée du statut participatif — diplômes reconnus à l'échelle européenne et internationale.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sec sec-cream" style="text-align:center;padding:3.5rem 2.5rem;">
+  <div style="max-width:560px;margin:0 auto;">
+    <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--burg);font-weight:600;margin-bottom:10px">Rejoignez-nous</div>
+    <div style="font-family:'DM Serif Display',serif;font-size:30px;color:var(--navy);margin-bottom:12px;">Prêt à construire votre avenir avec l'IMIP ?</div>
+    <p style="font-size:14px;color:#555;line-height:1.7;margin-bottom:28px;">Les inscriptions sont ouvertes. Déposez votre candidature en ligne ou contactez-nous pour obtenir plus d'informations sur nos formations.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="pre-inscription.html" class="btn-primary"><i class="ti ti-pencil" style="font-size:14px"></i> Pré-inscription</a>
+      <a href="contact.html" class="btn-gold"><i class="ti ti-phone" style="font-size:14px"></i> Nous contacter</a>
+      <a href="formations.html" class="btn-outline" style="color:var(--navy);border-color:rgba(13,27,75,0.3);">Voir les formations</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+        <img src="imiplogo.png" alt="IMIP Logo" class="site-logo-footer">
+        <div style="display:flex;flex-direction:column;line-height:1.2;">
+          <div class="bname" style="font-size:18px">IMIP</div>
+          <div style="font-size:9px;letter-spacing:1.5px;color:rgba(255,255,255,0.45);text-transform:uppercase;">Kénitra · Maroc</div>
+        </div>
+      </div>
+      <div class="footer-sub">Institut privé de business & management et informatique — Kénitra, Maroc.</div>
+      <div class="social-row">
+        <a class="soc" href="https://web.facebook.com/imipkenitra/" target="_blank"><i class="ti ti-brand-facebook" style="font-size:14px"></i></a>
+        <a class="soc" href="https://www.instagram.com/imip_kenitra/" target="_blank"><i class="ti ti-brand-instagram" style="font-size:14px"></i></a>
+        <a class="soc" href="#"><i class="ti ti-brand-linkedin" style="font-size:14px"></i></a>
+        <a class="soc" href="#"><i class="ti ti-brand-youtube" style="font-size:14px"></i></a>
+      </div>
+    </div>
+    <div><div class="fcol-title">Accès rapide</div><ul class="flinks"><li><a href="index.html" style="color:inherit;text-decoration:none">Accueil</a></li><li><a href="imip.html" style="color:inherit;text-decoration:none">IMIP</a></li><li><a href="formations.html" style="color:inherit;text-decoration:none">Formations</a></li><li><a href="pre-inscription.html" style="color:inherit;text-decoration:none">Pré-inscription</a></li><li><a href="contact.html" style="color:inherit;text-decoration:none">Contactez-nous</a></li></ul></div>
+    <div><div class="fcol-title">Nos filières</div><ul class="flinks"><li><a href="technicien-specialise.html" style="color:inherit;text-decoration:none">Technicien Spécialisé</a></li><li><a href="licence-professionnelle.html" style="color:inherit;text-decoration:none">Licence Professionnelle</a></li><li><a href="master.html" style="color:inherit;text-decoration:none">Master</a></li></ul></div>
+    <div>
+      <div class="fcol-title">Contact</div>
+      <ul class="fcontact">
+        <li><i class="ti ti-map-pin" style="font-size:13px;color:#c99c42;flex-shrink:0;margin-top:2px"></i>Rue Houssein Haykal, Résidence Nada 3, Kénitra</li>
+        <li><i class="ti ti-phone" style="font-size:13px;color:#c99c42;flex-shrink:0"></i>+212 668 33 14 86</li>
+        <li><i class="ti ti-mail" style="font-size:13px;color:#c99c42;flex-shrink:0"></i>imip.institut@gmail.com</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 <span class="g">Institut IMIP</span> — Tous droits réservés</span>
+    <span>Kénitra, Maroc</span>
+  </div>
+</footer>
+</body>
+</html>

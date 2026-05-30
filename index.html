@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil — Institut IMIP Kénitra</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+  <style>
+    /* ── HERO ── */
+    .hero {
+      min-height: 680px;
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      background: url("heroaccueil.png") center center / cover no-repeat;
+      overflow: hidden;
+      border-bottom: 3px solid var(--gold);
+    }
+    .hero-left {
+      width: min(58%, 720px);
+      padding: 4rem 3rem 4rem 4rem;
+      display: flex; flex-direction: column; justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.1);
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 20px;
+      margin-bottom: 18px; width: fit-content;
+    }
+    .hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 54px; line-height: 1.05;
+      margin-bottom: 8px; color: #fff;
+    }
+    .hero-title em { color: var(--gold); font-style: italic; }
+    .hero-sub {
+      font-size: 13.5px; color: rgba(255,255,255,0.85);
+      line-height: 1.7; margin-bottom: 24px;
+      max-width: 380px; font-weight: 400;
+    }
+    .hero-btns { display: flex; gap: 10px; margin-bottom: 32px; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-pill {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: rgba(255,255,255,0.85); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.5px; padding: 5px 13px; border-radius: 4px;
+    }
+    .hero-right { flex: 1; position: relative; min-width: 0; }
+
+    /* ── STATS ── */
+    .stats {
+      background: var(--navy);
+      display: grid; grid-template-columns: repeat(4,1fr);
+    }
+    .stat {
+      padding: 22px 16px; text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-n {
+      font-family: 'DM Serif Display', serif;
+      font-size: 30px; color: var(--gold); line-height: 1;
+    }
+    .stat-l {
+      font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+      color: rgba(255,255,255,0.6); margin-top: 4px; font-weight: 600;
+    }
+
+    /* ── INFO 3-COL ── */
+    .info3 {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      background: var(--cream);
+    }
+    .ic {
+      padding: 2.5rem 2rem;
+      border-right: 1px solid rgba(0,0,0,0.08);
+    }
+    .ic:last-child { border-right: none; }
+    .ic-head {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 18px; padding-bottom: 14px;
+      border-bottom: 2px solid var(--navy);
+    }
+    .ic-icon {
+      width: 34px; height: 34px; background: var(--navy);
+      border-radius: 5px; display: flex; align-items: center;
+      justify-content: center; flex-shrink: 0;
+    }
+    .ic-title {
+      font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--navy); font-weight: 700;
+    }
+    .ic p { font-size: 13px; color: #444; line-height: 1.75; margin-bottom: 10px; }
+    .obj-list { list-style: none; }
+    .obj-list li {
+      font-size: 13px; color: #444;
+      padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.07);
+      display: flex; align-items: flex-start; gap: 10px; line-height: 1.4;
+    }
+    .obj-list li:last-child { border-bottom: none; }
+    .obj-dot {
+      width: 18px; height: 18px; background: var(--burg); border-radius: 3px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .prereq {
+      margin-bottom: 14px; padding: 10px 14px;
+      background: var(--navy); border-radius: 5px;
+      font-size: 12px; color: #fff;
+      display: flex; align-items: center; gap: 8px; font-weight: 500;
+    }
+    .dur-lbl {
+      font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--navy); font-weight: 700; margin-bottom: 8px;
+    }
+    .lvl-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 0; border-bottom: 1px solid rgba(0,0,0,0.07); font-size: 13px;
+    }
+    .lvl-row:last-child { border-bottom: none; }
+    .lvl-lbl { color: #444; display: flex; align-items: center; gap: 7px; }
+    .lvl-badge {
+      background: var(--burg); color: #fff;
+      font-size: 10px; font-weight: 700;
+      padding: 3px 10px; border-radius: 3px;
+    }
+
+    /* ── FORMATIONS SECTION ── */
+    .fmts-section {
+      padding: 4rem 2.5rem;
+      background: var(--navy2);
+      border-top: 1px solid var(--border);
+    }
+    .sh { text-align: center; margin-bottom: 2.5rem; }
+    .sey { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; margin-bottom: 8px; }
+    .st  { font-family: 'DM Serif Display', serif; font-size: 30px; }
+    .sdv { width: 48px; height: 3px; margin: 12px auto 0; }
+
+    .f-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .f-card {
+      background: var(--navy); border: 1px solid rgba(212,168,67,0.15);
+      border-radius: 8px; overflow: hidden; transition: border-color .2s;
+      display: flex; flex-direction: column;
+    }
+    .f-card:hover { border-color: rgba(212,168,67,0.5); }
+    .f-top {
+      background: var(--burg); padding: 20px;
+      display: flex; align-items: center; gap: 12px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .f-icon {
+      width: 40px; height: 40px; background: rgba(0,0,0,0.25);
+      border-radius: 5px; display: flex; align-items: center;
+      justify-content: center; flex-shrink: 0;
+    }
+    .f-name { font-family: 'DM Serif Display', serif; font-size: 16px; color: #fff; }
+    .f-lvl  { font-size: 9.5px; letter-spacing: 1.5px; color: var(--gold2); text-transform: uppercase; margin-top: 2px; font-weight: 500; }
+    .f-body { padding: 18px 20px; flex: 1; display: flex; flex-direction: column; }
+    .f-desc { font-size: 12.5px; color: rgba(255,255,255,0.62); line-height: 1.7; margin-bottom: 14px; flex: 1; }
+    .f-meta { display: flex; gap: 14px; margin-bottom: 14px; }
+    .f-meta-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--gold); }
+    .f-btn {
+      width: 100%; background: transparent;
+      border: 1px solid rgba(212,168,67,0.3); color: var(--gold);
+      font-family: 'DM Sans', sans-serif; font-size: 10.5px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase; padding: 10px;
+      border-radius: 4px; cursor: pointer; transition: all .2s;
+      text-decoration: none; display: block; text-align: center;
+    }
+    .f-btn:hover { background: var(--burg); border-color: var(--burg2); color: #fff; }
+
+    /* ── CONTACT SECTION ── */
+    .contact-section {
+      background: var(--cream);
+      border-top: 3px solid var(--gold);
+      padding: 4rem 2.5rem;
+    }
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    }
+    .c-sec-ey { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; color: var(--burg); margin-bottom: 6px; }
+    .c-sec-title { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--navy); margin-bottom: 10px; }
+    .c-sec-div  { width: 48px; height: 3px; background: var(--burg); margin-bottom: 2rem; }
+
+    .ci-list { list-style: none; margin-bottom: 1.5rem; }
+    .ci-list li {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 14px 0; border-bottom: 1px solid rgba(0,0,0,0.08); font-size: 13px;
+    }
+    .ci-list li:last-child { border-bottom: none; }
+    .ci-icon {
+      width: 36px; height: 36px; background: var(--navy);
+      border-radius: 5px; display: flex; align-items: center;
+      justify-content: center; flex-shrink: 0;
+    }
+    .ci-lbl { font-size: 9.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--burg); font-weight: 700; margin-bottom: 2px; }
+    .ci-val { font-size: 13.5px; color: var(--navy); font-weight: 500; }
+
+    .map-box {
+      background: var(--navy); border-radius: 6px; height: 160px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 8px;
+    }
+    .map-box span { font-size: 12px; color: rgba(255,255,255,0.4); }
+
+    .c-form { display: flex; flex-direction: column; gap: 10px; }
+    .c-row  { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .c-form input, .c-form select, .c-form textarea {
+      background: #fff; border: 1.5px solid rgba(0,0,0,0.12);
+      border-radius: 5px; padding: 11px 14px; color: var(--navy);
+      font-family: 'DM Sans', sans-serif; font-size: 13px;
+      outline: none; transition: border-color .2s; width: 100%;
+    }
+    .c-form input:focus, .c-form select:focus, .c-form textarea:focus { border-color: var(--navy); }
+    .c-form input::placeholder, .c-form textarea::placeholder { color: #aaa; }
+    .c-form select { color: #666; }
+    .c-form textarea { resize: none; height: 110px; }
+    .c-send {
+      background: var(--navy); border: none; color: #fff;
+      font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase; padding: 14px;
+      border-radius: 5px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; transition: background .15s; width: 100%;
+    }
+    .c-send:hover { background: var(--burg); }
+
+    @media (max-width: 900px) {
+      .hero { flex-direction: column; min-height: auto; }
+      .hero-left { width: 100%; padding: 2.5rem 1.5rem; }
+      .hero-right { display: none; }
+      .hero-title { font-size: 38px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .info3 { grid-template-columns: 1fr; }
+      .ic { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.08); }
+      .ic:last-child { border-bottom: none; }
+      .f-grid { grid-template-columns: 1fr; }
+      .fmts-section { padding: 2.5rem 1.25rem; }
+      .contact-section { padding: 2.5rem 1.25rem; }
+      .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .c-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .hero-title { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="nav">
+  <div class="nb">
+    <img src="imiplogo.png" alt="IMIP Logo" class="site-logo">
+    <div class="bdiv"></div>
+    <div>
+      <div class="bname">IMIP</div>
+      <div class="bsub">Business · Management · Informatique</div>
+    </div>
+  </div>
+  <button class="nav-toggle" onclick="this.nextElementSibling.classList.toggle('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nl">
+    <a href="index.html" class="on"><i class="ti ti-home" style="font-size:12px;vertical-align:-1px"></i> Accueil</a>
+    <a href="formations.html">Formations</a>
+    <a href="technicien-specialise.html">Technicien Spécialisé</a>
+    <a href="licence-professionnelle.html">Licence Pro</a>
+    <a href="master.html">Master</a>
+    <a href="imip.html">IMIP</a>
+    <a href="contact.html">Contact</a>
+    <a href="pre-inscription.html" class="cta"><i class="ti ti-user-plus" style="font-size:13px"></i> Pré-inscription</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-box">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;">
+        <div class="hero-tag" style="margin-bottom:0">
+          <i class="ti ti-map-pin" style="font-size:11px"></i>
+          Kénitra · Maroc
+        </div>
+        <div class="hero-tag" style="margin-bottom:0;border-color:rgba(212,168,67,0.6);background:rgba(212,168,67,0.08);">
+          <i class="ti ti-rosette" style="font-size:11px"></i>
+          Établissement Accrédité
+        </div>
+        <a href="https://www.fede.education" target="_blank" class="hero-tag" style="margin-bottom:0;border-color:rgba(212,168,67,0.6);background:rgba(212,168,67,0.08);text-decoration:none;">
+          <i class="ti ti-award" style="font-size:11px"></i>
+          Membre FEDE
+        </a>
+      </div>
+      <h1 class="hero-title">Institut<br><em>IMIP</em></h1>
+      <p class="hero-sub">Institut privé de business & management et informatique — membre du réseau FEDE, présent dans 44 pays, pour des diplômes reconnus à l'échelle internationale.</p>
+      <div class="hero-btns">
+        <a href="pre-inscription.html" class="btn-primary">
+          <i class="ti ti-pencil" style="font-size:13px"></i> Pré-inscription
+        </a>
+        <a href="formations.html" class="btn-outline">Nos formations</a>
+      </div>
+      <div class="hero-pills">
+        <span class="hero-pill">Technicien Spécialisé</span>
+        <span class="hero-pill">Licence Pro</span>
+        <span class="hero-pill">Master</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right" aria-hidden="true">
+    <div class="hero-photo"></div>
+  </div>
+</section>
+
+<!-- ── CREDENTIALS BAR ── -->
+<div style="background:var(--navy);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:16px 2.5rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap;">
+  <div style="font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.45);font-weight:600;flex-shrink:0;">Accréditations :</div>
+
+  <!-- Moroccan Accreditation -->
+  <div style="display:flex;align-items:center;gap:12px;padding:10px 18px;background:rgba(255,255,255,0.04);border:1px solid rgba(212,168,67,0.2);border-radius:6px;">
+    <img src="accredite.png" alt="Établissement Accrédité" style="height:36px;width:36px;object-fit:contain;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    <div style="display:none;width:36px;height:36px;background:var(--burg);border-radius:50%;border:2px solid var(--gold);align-items:center;justify-content:center;flex-shrink:0;">
+      <i class="ti ti-rosette" style="font-size:17px;color:var(--gold)"></i>
+    </div>
+    <div>
+      <div style="font-size:11.5px;font-weight:700;color:#fff;letter-spacing:0.3px;">Établissement Accrédité</div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.45);margin-top:1px;">Formation Professionnelle Privée · Maroc</div>
+    </div>
+  </div>
+
+  <div style="width:1px;height:36px;background:var(--border);flex-shrink:0;"></div>
+
+  <!-- FEDE -->
+  <a href="https://www.fede.education" target="_blank" style="display:flex;align-items:center;gap:12px;padding:10px 18px;background:rgba(255,255,255,0.04);border:1px solid rgba(212,168,67,0.2);border-radius:6px;text-decoration:none;transition:border-color .15s;" onmouseover="this.style.borderColor='rgba(212,168,67,0.5)'" onmouseout="this.style.borderColor='rgba(212,168,67,0.2)'">
+    <div style="width:36px;height:36px;background:var(--burg);border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+      <i class="ti ti-world" style="font-size:17px;color:var(--gold)"></i>
+    </div>
+    <div>
+      <div style="font-size:11.5px;font-weight:700;color:#fff;letter-spacing:0.3px;">Membre du Réseau FEDE</div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.45);margin-top:1px;">Fédération Européenne des Écoles · 44 pays · Conseil de l'Europe</div>
+    </div>
+    <i class="ti ti-external-link" style="font-size:12px;color:var(--gold);margin-left:4px;opacity:0.6"></i>
+  </a>
+</div>
+
+<!-- ── STATS ── -->
+<div class="stats">
+  <div class="stat"><div class="stat-n">500+</div><div class="stat-l">Lauréats formés</div></div>
+  <div class="stat"><div class="stat-n">90%</div><div class="stat-l">Taux d'insertion</div></div>
+  <div class="stat"><div class="stat-n">3</div><div class="stat-l">Filières</div></div>
+  <div class="stat"><div class="stat-n">10+</div><div class="stat-l">Ans d'expérience</div></div>
+</div>
+
+<!-- ── INFO 3-COL ── -->
+<div class="info3">
+
+  <div class="ic">
+    <div class="ic-head">
+      <div class="ic-icon"><i class="ti ti-building-community" style="font-size:16px;color:#c99c42"></i></div>
+      <div class="ic-title">Présentation</div>
+    </div>
+    <p>IMIP a pour mission d'assurer à ses lauréats un savoir leur permettant une intégration rapide et efficace dans la vie active.</p>
+    <p>Des programmes sélectifs répondant aux exigences du nouveau monde des technologies de l'information, dispensés par des enseignants hautement qualifiés.</p>
+    <p>IMIP forme des profils à compétences techniques et linguistiques incontestables grâce à l'enseignement intensif des langues étrangères.</p>
+  </div>
+
+  <div class="ic">
+    <div class="ic-head">
+      <div class="ic-icon"><i class="ti ti-target" style="font-size:16px;color:#c99c42"></i></div>
+      <div class="ic-title">Objectifs</div>
+    </div>
+    <ul class="obj-list">
+      <li><div class="obj-dot"><i class="ti ti-check" style="font-size:9px;color:#fff"></i></div>Assurer une formation de qualité</li>
+      <li><div class="obj-dot"><i class="ti ti-check" style="font-size:9px;color:#fff"></i></div>Permettre l'intégration dans le marché de l'emploi</li>
+      <li><div class="obj-dot"><i class="ti ti-check" style="font-size:9px;color:#fff"></i></div>Dispenser une formation professionnelle universelle</li>
+      <li><div class="obj-dot"><i class="ti ti-check" style="font-size:9px;color:#fff"></i></div>Former des profils performants dans la société</li>
+    </ul>
+  </div>
+
+  <div class="ic">
+    <div class="ic-head">
+      <div class="ic-icon"><i class="ti ti-school" style="font-size:16px;color:#c99c42"></i></div>
+      <div class="ic-title">Niveau requis</div>
+    </div>
+    <div class="prereq">
+      <i class="ti ti-certificate" style="font-size:15px;color:var(--gold);flex-shrink:0"></i>
+      Baccalauréat requis pour toutes les filières
+    </div>
+    <div class="dur-lbl">Durée d'étude</div>
+    <div class="lvl-row">
+      <div class="lvl-lbl"><i class="ti ti-award" style="font-size:13px;color:var(--burg)"></i> Technicien Spécialisé</div>
+      <div class="lvl-badge">2 ans</div>
+    </div>
+    <div class="lvl-row">
+      <div class="lvl-lbl"><i class="ti ti-book" style="font-size:13px;color:var(--burg)"></i> Licence Professionnelle</div>
+      <div class="lvl-badge">3 ans</div>
+    </div>
+    <div class="lvl-row" style="border:none">
+      <div class="lvl-lbl"><i class="ti ti-crown" style="font-size:13px;color:var(--burg)"></i> Master</div>
+      <div class="lvl-badge">5 ans</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── FORMATIONS ── -->
+<section class="fmts-section">
+  <div class="sh">
+    <div class="sey" style="color:var(--gold)">Nos filières</div>
+    <div class="st" style="color:#fff">Choisissez votre formation</div>
+    <div class="sdv" style="background:var(--gold)"></div>
+  </div>
+  <div class="f-grid">
+
+    <div class="f-card">
+      <div class="f-top">
+        <div class="f-icon"><i class="ti ti-tools" style="font-size:19px;color:#efcf86"></i></div>
+        <div><div class="f-name">Technicien Spécialisé</div><div class="f-lvl">DTS · Bac +2</div></div>
+      </div>
+      <div class="f-body">
+        <p class="f-desc">Cycle de 2 ans, très professionnalisant, idéal pour une insertion rapide dans le monde du travail.</p>
+        <div class="f-meta">
+          <div class="f-meta-item"><i class="ti ti-clock" style="font-size:12px"></i> 2 ans</div>
+          <div class="f-meta-item"><i class="ti ti-certificate" style="font-size:12px"></i> Diplôme DTS</div>
+        </div>
+        <a href="technicien-specialise.html" class="f-btn">En savoir plus →</a>
+      </div>
+    </div>
+
+    <div class="f-card">
+      <div class="f-top">
+        <div class="f-icon"><i class="ti ti-book-2" style="font-size:19px;color:#efcf86"></i></div>
+        <div><div class="f-name">Licence Professionnelle</div><div class="f-lvl">Licence · Bac +3</div></div>
+      </div>
+      <div class="f-body">
+        <p class="f-desc">Diplôme bac+3 à vocation professionnelle pour une insertion rapide et durable dans le monde du travail.</p>
+        <div class="f-meta">
+          <div class="f-meta-item"><i class="ti ti-clock" style="font-size:12px"></i> 3 ans</div>
+          <div class="f-meta-item"><i class="ti ti-certificate" style="font-size:12px"></i> Licence Pro</div>
+        </div>
+        <a href="licence-professionnelle.html" class="f-btn">En savoir plus →</a>
+      </div>
+    </div>
+
+    <div class="f-card">
+      <div class="f-top">
+        <div class="f-icon"><i class="ti ti-crown" style="font-size:19px;color:#efcf86"></i></div>
+        <div><div class="f-name">Master</div><div class="f-lvl">Master · Bac +5</div></div>
+      </div>
+      <div class="f-body">
+        <p class="f-desc">Diplôme bac+5 pour accéder à des emplois de haute responsabilité et se démarquer sur le marché.</p>
+        <div class="f-meta">
+          <div class="f-meta-item"><i class="ti ti-clock" style="font-size:12px"></i> 5 ans</div>
+          <div class="f-meta-item"><i class="ti ti-certificate" style="font-size:12px"></i> Master</div>
+        </div>
+        <a href="master.html" class="f-btn">En savoir plus →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FEDE SECTION ── -->
+<section style="background:var(--cream);border-top:3px solid var(--gold);padding:3.5rem 2.5rem;">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;">
+
+    <div>
+      <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--burg);font-weight:600;margin-bottom:8px;">Accréditation internationale</div>
+      <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--navy);margin-bottom:12px;">Membre du réseau <em style="color:var(--burg);font-style:italic;">FEDE</em></div>
+      <div style="width:48px;height:3px;background:var(--burg);margin-bottom:20px;"></div>
+      <p style="font-size:13.5px;color:#444;line-height:1.8;margin-bottom:12px;">L'IMIP est membre de la <strong>Fédération Européenne des Écoles (FEDE)</strong>, une Organisation Internationale Non Gouvernementale dotée du statut participatif au Conseil de l'Europe, présente dans <strong>44 pays</strong>.</p>
+      <p style="font-size:13.5px;color:#444;line-height:1.8;margin-bottom:20px;">Rejoindre l'IMIP, c'est intégrer un réseau de <strong>560 établissements</strong> d'enseignement supérieur partageant un projet commun d'exigence, de qualité et d'innovation, résolument ouvert sur le monde.</p>
+      <a href="https://www.fede.education" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;padding:11px 20px;border-radius:5px;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">
+        <i class="ti ti-external-link" style="font-size:14px"></i>
+        Découvrir la FEDE
+      </a>
+
+  <!-- Maroc → Europe strip -->
+  <div style="background:var(--navy2);border-radius:10px;padding:1.5rem 2rem;margin-top:1.5rem;border:1px solid var(--border);display:flex;align-items:center;gap:2rem;flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;gap:1rem;flex:1;">
+      <div style="text-align:center;">
+        <div style="font-size:32px;">🇲🇦</div>
+        <div style="font-size:10px;font-weight:700;color:#fff;letter-spacing:1px;text-transform:uppercase;margin-top:4px;">Kénitra</div>
+      </div>
+      <div style="flex:1;text-align:center;">
+        <div style="height:2px;background:linear-gradient(90deg,var(--burg),var(--gold));border-radius:2px;margin-bottom:4px;"></div>
+        <div style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:600;">Réseau FEDE</div>
+        <div style="height:2px;background:linear-gradient(90deg,var(--gold),var(--burg));border-radius:2px;margin-top:4px;"></div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:32px;">🇪🇺</div>
+        <div style="font-size:10px;font-weight:700;color:#fff;letter-spacing:1px;text-transform:uppercase;margin-top:4px;">Europe</div>
+      </div>
+    </div>
+    <div style="flex:2;min-width:200px;">
+      <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;">Commencez au Maroc, continuez en Europe</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.6);line-height:1.6;">Grâce au réseau FEDE, les étudiants IMIP peuvent poursuivre leur formation dans l'un des 560 établissements membres en Europe.</div>
+    </div>
+  </div>
+
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+      <div style="background:var(--navy);border-radius:8px;padding:1.5rem;text-align:center;">
+        <div style="font-family:'DM Serif Display',serif;font-size:34px;color:var(--gold2);line-height:1;">60+</div>
+        <div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-top:5px;">Ans d'existence</div>
+      </div>
+      <div style="background:var(--burg);border-radius:8px;padding:1.5rem;text-align:center;border:1px solid rgba(212,168,67,0.3);">
+        <div style="font-family:'DM Serif Display',serif;font-size:34px;color:var(--gold2);line-height:1;">560</div>
+        <div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-top:5px;">Écoles membres</div>
+      </div>
+      <div style="background:var(--navy);border-radius:8px;padding:1.5rem;text-align:center;">
+        <div style="font-family:'DM Serif Display',serif;font-size:34px;color:var(--gold2);line-height:1;">44</div>
+        <div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-top:5px;">Pays représentés</div>
+      </div>
+      <div style="background:var(--navy);border-radius:8px;padding:1.5rem;text-align:center;">
+        <div style="font-family:'DM Serif Display',serif;font-size:34px;color:var(--gold2);line-height:1;">170</div>
+        <div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-top:5px;">Diplômes proposés</div>
+      </div>
+      <div style="background:var(--cream2);border-radius:8px;padding:1.25rem;grid-column:span 2;display:flex;align-items:center;gap:12px;border:1px solid rgba(0,0,0,0.08);">
+        <i class="ti ti-building-bank" style="font-size:28px;color:var(--burg);flex-shrink:0"></i>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--navy);margin-bottom:2px;">Statut Conseil de l'Europe</div>
+          <div style="font-size:12px;color:#555;line-height:1.5;">Organisation Internationale Non Gouvernementale dotée du statut participatif — diplômes reconnus par les recruteurs européens.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="contact-section">
+  <div class="contact-inner">
+
+    <div>
+      <div class="c-sec-ey">Nous contacter</div>
+      <div class="c-sec-title">Où nous trouver</div>
+      <div class="c-sec-div"></div>
+      <ul class="ci-list">
+        <li>
+          <div class="ci-icon"><i class="ti ti-map-pin" style="font-size:16px;color:#c99c42"></i></div>
+          <div><div class="ci-lbl">Adresse</div><div class="ci-val">Rue Houssein Haykal, Résidence Nada 3, Bureau 1, Kénitra</div></div>
+        </li>
+        <li>
+          <div class="ci-icon"><i class="ti ti-phone" style="font-size:16px;color:#c99c42"></i></div>
+          <div><div class="ci-lbl">Téléphone</div><div class="ci-val">+212 668 33 14 86</div></div>
+        </li>
+        <li>
+          <div class="ci-icon"><i class="ti ti-mail" style="font-size:16px;color:#c99c42"></i></div>
+          <div><div class="ci-lbl">Email</div><div class="ci-val">imip.institut@gmail.com</div></div>
+        </li>
+        <li>
+          <div class="ci-icon"><i class="ti ti-brand-whatsapp" style="font-size:16px;color:#c99c42"></i></div>
+          <div><div class="ci-lbl">WhatsApp</div><div class="ci-val">+212 668 33 14 86</div></div>
+        </li>
+      </ul>
+      <div class="map-box" style="height:200px;padding:0;overflow:hidden;">
+        <iframe
+          src="https://maps.google.com/maps?q=Rue+Houssein+Haykal+R%C3%A9sidence+Nada+K%C3%A9nitra+Maroc&output=embed&z=15"
+          width="100%" height="100%" style="border:none;" allowfullscreen
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="IMIP Kénitra sur Google Maps">
+        </iframe>
+      </div>
+    </div>
+
+    <div>
+      <div class="c-sec-ey">Message</div>
+      <div class="c-sec-title">Envoyez-nous un message</div>
+      <div class="c-sec-div"></div>
+      <form class="c-form" action="#" method="POST">
+        <div class="c-row">
+          <input type="text" name="nom" placeholder="Nom complet" required>
+          <input type="email" name="email" placeholder="Adresse email" required>
+        </div>
+        <div class="c-row">
+          <input type="tel" name="telephone" placeholder="Téléphone">
+          <select name="formation">
+            <option value="" disabled selected>Formation souhaitée</option>
+            <option>Technicien Spécialisé</option>
+            <option>Licence Professionnelle</option>
+            <option>Master</option>
+          </select>
+        </div>
+        <input type="text" name="sujet" placeholder="Sujet">
+        <textarea name="message" placeholder="Votre message..."></textarea>
+        <button type="submit" class="c-send">
+          <i class="ti ti-send" style="font-size:14px"></i>
+          Envoyer le message
+        </button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+        <img src="imiplogo.png" alt="IMIP Logo" class="site-logo-footer">
+        <div style="display:flex;flex-direction:column;line-height:1.2;">
+          <div class="bname" style="font-size:18px">IMIP</div>
+          <div style="font-size:9px;letter-spacing:1.5px;color:rgba(255,255,255,0.45);text-transform:uppercase;">Kénitra · Maroc</div>
+        </div>
+      </div>
+      <div class="footer-sub">Institut privé de business & management et informatique — Kénitra, Maroc.</div>
+      <div class="social-row">
+        <a class="soc" href="https://web.facebook.com/imipkenitra/" target="_blank"><i class="ti ti-brand-facebook" style="font-size:14px"></i></a>
+        <a class="soc" href="https://www.instagram.com/imip_kenitra/" target="_blank"><i class="ti ti-brand-instagram" style="font-size:14px"></i></a>
+        <a class="soc" href="#"><i class="ti ti-brand-linkedin" style="font-size:14px"></i></a>
+        <a class="soc" href="#"><i class="ti ti-brand-youtube" style="font-size:14px"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="fcol-title">Accès rapide</div>
+      <ul class="flinks">
+        <li><a href="index.html" style="color:inherit;text-decoration:none">Accueil</a></li>
+        <li><a href="imip.html" style="color:inherit;text-decoration:none">IMIP</a></li>
+        <li><a href="formations.html" style="color:inherit;text-decoration:none">Formations</a></li>
+        <li><a href="pre-inscription.html" style="color:inherit;text-decoration:none">Pré-inscription</a></li>
+        <li><a href="contact.html" style="color:inherit;text-decoration:none">Contactez-nous</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fcol-title">Nos filières</div>
+      <ul class="flinks">
+        <li><a href="technicien-specialise.html" style="color:inherit;text-decoration:none">Technicien Spécialisé</a></li>
+        <li><a href="licence-professionnelle.html" style="color:inherit;text-decoration:none">Licence Professionnelle</a></li>
+        <li><a href="master.html" style="color:inherit;text-decoration:none">Master</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fcol-title">Contact</div>
+      <ul class="fcontact">
+        <li><i class="ti ti-map-pin" style="font-size:13px;color:#c99c42;flex-shrink:0;margin-top:2px"></i>Rue Houssein Haykal, Résidence Nada 3, Kénitra</li>
+        <li><i class="ti ti-phone" style="font-size:13px;color:#c99c42;flex-shrink:0"></i>+212 668 33 14 86</li>
+        <li><i class="ti ti-mail" style="font-size:13px;color:#c99c42;flex-shrink:0"></i>imip.institut@gmail.com</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 <span class="g">Institut IMIP</span> — Tous droits réservés</span>
+    <span>Kénitra, Maroc</span>
+  </div>
+</footer>
+
+</body>
+</html>

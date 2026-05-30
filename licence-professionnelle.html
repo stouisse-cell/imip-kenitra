@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Licence Professionnelle — Institut IMIP Kénitra</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+  <style>
+    .detail-grid { display: grid; grid-template-columns: 1fr 340px; gap: 2.5rem; align-items: start; }
+    .page-hero {
+      position: relative;
+      min-height: 600px;
+      background:
+        url("herolicense.png") center center / cover no-repeat;
+      align-items: stretch;
+    }
+    .page-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0));
+      pointer-events: none;
+    }
+    .ph-left, .ph-right { position: relative; z-index: 1; }
+    .ph-title, .ph-sub { color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+    .ph-badge { box-shadow: 0 18px 34px rgba(0,0,0,0.2); }
+    .sidebar { display: flex; flex-direction: column; gap: 1.25rem; }
+    .sidebar-card { background: var(--white); border-radius: 8px; border: 1px solid rgba(0,0,0,0.09); overflow: hidden; }
+    .sidebar-card-head { background: var(--navy2); padding: 14px 18px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 700; border-bottom: 2px solid var(--gold); }
+    .sidebar-card-body { padding: 1.25rem; }
+    .info-row-s { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid rgba(0,0,0,0.07); font-size: 13px; }
+    .info-row-s:last-child { border-bottom: none; }
+    .info-row-s .lbl { color: #666; display: flex; align-items: center; gap: 7px; }
+    .info-row-s .val { font-weight: 600; color: var(--navy); }
+    .badge-burg { background: var(--burg); color: #fff; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 3px; }
+    .module-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .module-item { background: var(--cream); border-radius: 5px; border-left: 3px solid var(--burg); padding: 10px 12px; font-size: 12.5px; color: var(--navy); font-weight: 500; line-height: 1.35; }
+    .module-sem { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--burg); font-weight: 700; margin-top: 2px; }
+    .comp-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .comp-list li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; background: var(--cream); border-radius: 6px; font-size: 13px; color: var(--text); line-height: 1.5; }
+    .comp-ico { width: 28px; height: 28px; background: var(--burg); border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .debouche-card { background: var(--white); border-radius: 8px; border: 1px solid rgba(0,0,0,0.08); padding: 1.25rem; display: flex; align-items: flex-start; gap: 12px; }
+    .deb-ico { width: 40px; height: 40px; background: var(--navy2); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .deb-title { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+    .deb-desc  { font-size: 12px; color: #666; line-height: 1.5; }
+    .cta-banner { background: var(--navy2); border-radius: 10px; padding: 2.5rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; border: 1px solid var(--border); }
+    .cta-banner-title { font-family: 'DM Serif Display', serif; font-size: 24px; color: #fff; margin-bottom: 6px; }
+    .cta-banner-sub { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.6; }
+    .cta-banner-btns { display: flex; gap: 10px; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nb">
+    <img src="imiplogo.png" alt="IMIP Logo" class="site-logo">
+    <div style="display:flex;flex-direction:column;justify-content:center;line-height:1.2;">
+      <div class="bname">IMIP</div>
+      <div class="bsub">Business · Management · Informatique</div>
+    </div>
+  </div>
+  <button class="nav-toggle" onclick="this.nextElementSibling.classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="nl">
+    <a href="index.html"><i class="ti ti-home" style="font-size:12px;vertical-align:-1px"></i> Accueil</a>
+    <a href="formations.html">Formations</a>
+    <a href="technicien-specialise.html">Technicien Spécialisé</a>
+    <a href="licence-professionnelle.html" class="on">Licence Pro</a>
+    <a href="master.html">Master</a>
+    <a href="imip.html">IMIP</a>
+    <a href="contact.html">Contact</a>
+    <a href="pre-inscription.html" class="cta"><i class="ti ti-user-plus" style="font-size:13px"></i> Pré-inscription</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-left">
+    <div class="hero-box">
+      <div class="ph-breadcrumb">
+      <a href="index.html">Accueil</a>
+      <i class="ti ti-chevron-right" style="font-size:11px"></i>
+      <a href="formations.html">Formations</a>
+      <i class="ti ti-chevron-right" style="font-size:11px"></i>
+      Licence Professionnelle
+    </div>
+      <h1 class="ph-title"><em>Licence Pro</em> Professionnelle</h1>
+      <p class="ph-sub">Diplôme de niveau Bac+3 à vocation professionnelle. Conçu pour favoriser une insertion rapide et durable dans le monde du travail avec une forte base théorique et pratique.</p>
+    <div class="hero-chips">
+      <span class="hero-chip"><i class="ti ti-calendar"></i> 3 ans</span>
+      <span class="hero-chip"><i class="ti ti-certificate"></i> Bac+3</span>
+      <span class="hero-chip"><i class="ti ti-layout-grid"></i> 4 spécialités</span>
+      <span class="hero-chip"><i class="ti ti-file-text"></i> Mémoire professionnel</span>
+      <span class="hero-chip gold"><i class="ti ti-crown"></i> Accès Master</span>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a href="pre-inscription.html" class="btn-primary"><i class="ti ti-pencil" style="font-size:13px"></i> Pré-inscription</a>
+      <a href="master.html" class="btn-outline">Continuer en Master</a>
+    </div>
+    </div>
+    </div>
+    </div>
+  </div></div>
+</div>
+
+
+<!-- CREDENTIALS BAR -->
+<div style="background:var(--navy);border-top:1px solid rgba(212,168,67,0.2);border-bottom:1px solid rgba(212,168,67,0.2);padding:14px 2.5rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap;">
+  <div style="font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.5);font-weight:600;flex-shrink:0;">Accréditations :</div>
+  <div style="display:flex;align-items:center;gap:10px;padding:9px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(212,168,67,0.2);border-radius:6px;">
+    <div style="width:32px;height:32px;background:#981116;border-radius:50%;border:2px solid #c99c42;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-rosette" style="font-size:15px;color:#c99c42"></i></div>
+    <div><div style="font-size:11px;font-weight:700;color:#fff;">Établissement Accrédité</div><div style="font-size:9.5px;color:rgba(255,255,255,0.5);margin-top:1px;">Formation Professionnelle Privée · Maroc</div></div>
+  </div>
+  <div style="width:1px;height:32px;background:rgba(212,168,67,0.2);flex-shrink:0;"></div>
+  <a href="https://www.fede.education" target="_blank" style="display:flex;align-items:center;gap:10px;padding:9px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(212,168,67,0.2);border-radius:6px;text-decoration:none;">
+    <div style="width:32px;height:32px;background:#981116;border-radius:50%;border:2px solid #c99c42;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-world" style="font-size:15px;color:#c99c42"></i></div>
+    <div><div style="font-size:11px;font-weight:700;color:#fff;">Réseau FEDE</div><div style="font-size:9.5px;color:rgba(255,255,255,0.5);margin-top:1px;">560 écoles · 44 pays · Conseil de l'Europe</div></div>
+    <i class="ti ti-external-link" style="font-size:11px;color:#c99c42;opacity:0.6;margin-left:2px"></i>
+  </a>
+</div>
+
+<section class="sec sec-cream">
+  <div class="detail-grid">
+    <div>
+      <div style="margin-bottom:2.5rem">
+        <div class="sec-head" style="margin-bottom:1.25rem">
+          <div class="sec-ey burg">Présentation</div>
+          <div class="sec-title dark">À propos de la formation</div>
+          <div class="sec-div burg"></div>
+        </div>
+        <p style="font-size:14px;color:#444;line-height:1.8;margin-bottom:12px;">
+          La Licence Professionnelle est un diplôme de niveau Bac+3 conçu pour offrir à ses lauréats une formation à la fois académique et professionnelle. Elle prépare les étudiants à exercer des fonctions de responsabilité intermédiaire dans les entreprises et organisations.
+        </p>
+        <p style="font-size:14px;color:#444;line-height:1.8;">
+          Le programme articule enseignements théoriques fondamentaux, ateliers pratiques et stages en entreprise, afin d'assurer une transition fluide vers le marché du travail. Les langues étrangères (français et anglais) occupent une place centrale dans le cursus.
+        </p>
+      </div>
+
+      <div style="margin-bottom:2.5rem">
+        <div class="sec-head" style="margin-bottom:1.25rem">
+          <div class="sec-ey burg">Programme</div>
+          <div class="sec-title dark">Modules enseignés</div>
+          <div class="sec-div burg"></div>
+        </div>
+        <div class="module-grid">
+          <div class="module-item">Management des organisations<div class="module-sem">Semestre 1–2</div></div>
+          <div class="module-item">Économie d'entreprise & environnement<div class="module-sem">Semestre 1</div></div>
+          <div class="module-item">Comptabilité générale & analytique<div class="module-sem">Semestre 1–3</div></div>
+          <div class="module-item">Finance d'entreprise<div class="module-sem">Semestre 2–4</div></div>
+          <div class="module-item">Marketing fondamental & digital<div class="module-sem">Semestre 2–4</div></div>
+          <div class="module-item">Systèmes d'information & ERP<div class="module-sem">Semestre 1–3</div></div>
+          <div class="module-item">Droit des affaires & droit du travail<div class="module-sem">Semestre 2–3</div></div>
+          <div class="module-item">Fiscalité & déclarations sociales<div class="module-sem">Semestre 3–4</div></div>
+          <div class="module-item">Gestion de projets & outils collaboratifs<div class="module-sem">Semestre 3–5</div></div>
+          <div class="module-item">Statistiques & mathématiques financières<div class="module-sem">Semestre 1–2</div></div>
+          <div class="module-item">Communication professionnelle française<div class="module-sem">Semestre 1–4</div></div>
+          <div class="module-item">Anglais professionnel & des affaires<div class="module-sem">Semestre 1–6</div></div>
+          <div class="module-item">Gestion des ressources humaines<div class="module-sem">Semestre 4–5</div></div>
+          <div class="module-item">Audit & contrôle de gestion<div class="module-sem">Semestre 5</div></div>
+          <div class="module-item">Techniques de recherche d'emploi<div class="module-sem">Semestre 6</div></div>
+          <div class="module-item">Stage & Mémoire professionnel<div class="module-sem">Semestre 5–6</div></div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:2.5rem">
+        <div class="sec-head" style="margin-bottom:1.25rem">
+          <div class="sec-ey burg">Compétences</div>
+          <div class="sec-title dark">Ce que vous apprendrez</div>
+          <div class="sec-div burg"></div>
+        </div>
+        <ul class="comp-list">
+          <li>
+            <div class="comp-ico"><i class="ti ti-chart-bar" style="font-size:15px;color:#efcf86"></i></div>
+            Analyser les données financières, comptables et opérationnelles pour appuyer la prise de décision stratégique.
+          </li>
+          <li>
+            <div class="comp-ico"><i class="ti ti-users" style="font-size:15px;color:#efcf86"></i></div>
+            Gérer et coordonner des équipes, des projets et des ressources humaines en environnement professionnel.
+          </li>
+          <li>
+            <div class="comp-ico"><i class="ti ti-device-laptop" style="font-size:15px;color:#efcf86"></i></div>
+            Maîtriser les outils numériques, ERP et systèmes d'information pour optimiser les processus d'entreprise.
+          </li>
+          <li>
+            <div class="comp-ico"><i class="ti ti-zoom-money" style="font-size:15px;color:#efcf86"></i></div>
+            Élaborer et suivre des budgets, tableaux de bord et indicateurs de performance (KPIs).
+          </li>
+          <li>
+            <div class="comp-ico"><i class="ti ti-speakerphone" style="font-size:15px;color:#efcf86"></i></div>
+            Concevoir et déployer des stratégies marketing adaptées aux marchés locaux et internationaux.
+          </li>
+          <li>
+            <div class="comp-ico"><i class="ti ti-language" style="font-size:15px;color:#efcf86"></i></div>
+            Communiquer avec aisance à l'écrit et à l'oral en français et en anglais dans des contextes professionnels exigeants.
+          </li>
+        </ul>
+      </div>
+
+      <div style="margin-bottom:2.5rem">
+        <div class="sec-head" style="margin-bottom:1.25rem">
+          <div class="sec-ey burg">Débouchés</div>
+          <div class="sec-title dark">Métiers accessibles</div>
+          <div class="sec-div burg"></div>
+        </div>
+        <div class="g2">
+          <div class="debouche-card">
+            <div class="deb-ico"><i class="ti ti-chart-line" style="font-size:20px;color:#c99c42"></i></div>
+            <div><div class="deb-title">Chargé de projet</div><div class="deb-desc">Pilotage de projets opérationnels dans les secteurs privé et public.</div></div>
+          </div>
+          <div class="debouche-card">
+            <div class="deb-ico"><i class="ti ti-coin" style="font-size:20px;color:#c99c42"></i></div>
+            <div><div class="deb-title">Analyste financier junior</div><div class="deb-desc">Analyse comptable et financière au sein des services financiers des entreprises.</div></div>
+          </div>
+          <div class="debouche-card">
+            <div class="deb-ico"><i class="ti ti-speakerphone" style="font-size:20px;color:#c99c42"></i></div>
+            <div><div class="deb-title">Responsable marketing & communication</div><div class="deb-desc">Conception et déploiement de stratégies marketing digital et communication de marque.</div></div>
+          </div>
+          <div class="debouche-card">
+            <div class="deb-ico"><i class="ti ti-building" style="font-size:20px;color:#c99c42"></i></div>
+            <div><div class="deb-title">Assistant de direction</div><div class="deb-desc">Support aux décisions stratégiques et coordination administrative au sein des directions.</div></div>
+          </div>
+          <div class="debouche-card">
+            <div class="deb-ico"><i class="ti ti-report-money" style="font-size:20px;color:#c99c42"></i></div>
+            <div><div class="deb-title">Contrôleur de gestion junior</div><div class="deb-desc">Suivi budgétaire, tableaux de bord et analyse des écarts dans les services financiers.</div></div>
+          </div>
+          <div class="debouche-card">
+            <div class="deb-ico"><i class="ti ti-users" style="font-size:20px;color:#c99c42"></i></div>
+            <div><div class="deb-title">Chargé RH</div><div class="deb-desc">Recrutement, gestion administrative du personnel et développement des compétences.</div></div>
+          </div>
+          <div class="debouche-card">
+            <div class="deb-ico"><i class="ti ti-truck" style="font-size:20px;color:#c99c42"></i></div>
+            <div><div class="deb-title">Coordinateur logistique</div><div class="deb-desc">Gestion des flux, approvisionnement et coordination de la chaîne d'approvisionnement.</div></div>
+          </div>
+          <div class="debouche-card">
+            <div class="deb-ico"><i class="ti ti-device-laptop" style="font-size:20px;color:#c99c42"></i></div>
+            <div><div class="deb-title">Chargé de clientèle / commercial</div><div class="deb-desc">Développement et fidélisation du portefeuille clients dans des environnements B2B et B2C.</div></div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- MOROCCO TO EUROPE PATHWAY -->
+      <div style="margin-bottom:2.5rem;">
+        <div class="sec-head" style="margin-bottom:1.25rem">
+          <div class="sec-ey burg">Mobilité internationale</div>
+          <div class="sec-title dark">Commencez au Maroc, continuez en Europe</div>
+          <div class="sec-div burg"></div>
+        </div>
+        <div style="background:var(--navy2);border-radius:10px;padding:1.75rem 2rem;border:1px solid var(--border);">
+          <div style="display:flex;align-items:center;justify-content:center;gap:1.5rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+            <div style="text-align:center;">
+              <div style="font-size:40px;margin-bottom:6px;">🇲🇦</div>
+              <div style="font-size:11px;font-weight:700;color:#fff;letter-spacing:1px;text-transform:uppercase;">Kénitra</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.5);margin-top:2px;">Commencer ici</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+              <div style="width:80px;height:2px;background:linear-gradient(90deg,var(--burg),var(--gold));border-radius:2px;"></div>
+              <div style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:600;">Réseau FEDE</div>
+              <div style="width:80px;height:2px;background:linear-gradient(90deg,var(--gold),var(--burg));border-radius:2px;"></div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:40px;margin-bottom:6px;">🇪🇺</div>
+              <div style="font-size:11px;font-weight:700;color:#fff;letter-spacing:1px;text-transform:uppercase;">Europe</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.5);margin-top:2px;">Continuer là-bas</div>
+            </div>
+          </div>
+          <p style="font-size:13px;color:rgba(255,255,255,0.7);line-height:1.75;text-align:center;max-width:500px;margin:0 auto 1.25rem;">Grâce au réseau <strong style="color:var(--gold);">FEDE</strong>, les étudiants de l'IMIP ont la possibilité de commencer leur formation à Kénitra et de la poursuivre dans l'un des <strong style="color:var(--gold);">560 établissements membres</strong> répartis dans <strong style="color:var(--gold);">44 pays en Europe</strong>.</p>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+            <div style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center;">
+              <div style="font-size:11px;font-weight:700;color:var(--gold2);margin-bottom:3px;">560 écoles</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.5);">Partenaires FEDE</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center;">
+              <div style="font-size:11px;font-weight:700;color:var(--gold2);margin-bottom:3px;">44 pays</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.5);">En Europe & monde</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center;">
+              <div style="font-size:11px;font-weight:700;color:var(--gold2);margin-bottom:3px;">Diplômes reconnus</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.5);">À l'échelle européenne</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-banner">
+        <div>
+          <div class="cta-banner-title">Rejoignez la Licence Professionnelle</div>
+          <div class="cta-banner-sub">Les inscriptions sont ouvertes. Déposez votre candidature dès maintenant.</div>
+        </div>
+        <div class="cta-banner-btns">
+          <a href="pre-inscription.html" class="btn-gold"><i class="ti ti-pencil" style="font-size:14px"></i> S'inscrire</a>
+          <a href="contact.html" class="btn-outline">Nous contacter</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-card-head">Informations clés</div>
+        <div class="sidebar-card-body">
+          <div class="info-row-s"><div class="lbl"><i class="ti ti-calendar" style="font-size:14px;color:var(--burg)"></i> Durée</div><div class="val">3 ans (6 semestres)</div></div>
+          <div class="info-row-s"><div class="lbl"><i class="ti ti-certificate" style="font-size:14px;color:var(--burg)"></i> Diplôme</div><div class="val">Licence Pro</div></div>
+          <div class="info-row-s"><div class="lbl"><i class="ti ti-school" style="font-size:14px;color:var(--burg)"></i> Niveau</div><div class="val">Bac +3</div></div>
+          <div class="info-row-s"><div class="lbl"><i class="ti ti-book" style="font-size:14px;color:var(--burg)"></i> Condition</div><div class="val">Baccalauréat</div></div>
+          <div class="info-row-s"><div class="lbl"><i class="ti ti-language" style="font-size:14px;color:var(--burg)"></i> Langues</div><div class="val">Français + Anglais</div></div>
+          <div class="info-row-s"><div class="lbl"><i class="ti ti-building" style="font-size:14px;color:var(--burg)"></i> Stage</div><span class="badge-burg">Obligatoire</span></div>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-head">Spécialités disponibles</div>
+        <div class="sidebar-card-body" style="display:flex;flex-direction:column;gap:8px;">
+          <div style="padding:10px 12px;background:var(--cream);border-radius:5px;border-left:3px solid var(--burg);font-size:13px;font-weight:500;color:var(--navy)">Licence Professionnelle en Logistique et Transport</div>
+          <div style="padding:10px 12px;background:var(--cream);border-radius:5px;border-left:3px solid var(--burg);font-size:13px;font-weight:500;color:var(--navy)">Licence Professionnelle en Gestion des Ressources Humaines</div>
+          <div style="padding:10px 12px;background:var(--cream);border-radius:5px;border-left:3px solid var(--burg);font-size:13px;font-weight:500;color:var(--navy)">Licence Professionnelle en Marketing Digital</div>
+          <div style="padding:10px 12px;background:var(--cream);border-radius:5px;border-left:3px solid var(--burg);font-size:13px;font-weight:500;color:var(--navy)">Licence Professionnelle en Finance & Comptabilité</div>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-head">Poursuite d'études</div>
+        <div class="sidebar-card-body">
+          <p style="font-size:12.5px;color:#555;line-height:1.7;margin-bottom:10px">À l'issue de la Licence Pro, vous pouvez poursuivre vers :</p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <a href="master.html" style="display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--navy2);border-radius:5px;text-decoration:none;">
+              <i class="ti ti-arrow-right" style="font-size:14px;color:var(--gold)"></i>
+              <span style="font-size:12.5px;color:#fff;font-weight:500">Master IMIP</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-head">Mobilité internationale</div>
+        <div class="sidebar-card-body">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <span style="font-size:22px;">🇲🇦</span>
+            <div style="flex:1;height:2px;background:linear-gradient(90deg,var(--burg),var(--gold));border-radius:2px;"></div>
+            <span style="font-size:22px;">🇪🇺</span>
+          </div>
+          <p style="font-size:12px;color:#555;line-height:1.7;margin-bottom:10px;">Commencez votre formation à Kénitra et continuez-la en <strong>Europe</strong> grâce au réseau FEDE — 560 écoles dans 44 pays.</p>
+          <a href="https://www.fede.education" target="_blank" style="display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--navy2);border-radius:5px;text-decoration:none;">
+            <i class="ti ti-external-link" style="font-size:13px;color:var(--gold)"></i>
+            <span style="font-size:12px;color:#fff;font-weight:500;">En savoir plus sur la FEDE</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-head">Accréditations</div>
+        <div class="sidebar-card-body" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--cream);border-radius:5px;border-left:3px solid var(--burg);">
+            <div style="width:30px;height:30px;background:var(--navy);border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-rosette" style="font-size:14px;color:var(--gold)"></i></div>
+            <div>
+              <div style="font-size:11.5px;font-weight:700;color:var(--navy);">Établissement Accrédité</div>
+              <div style="font-size:10.5px;color:#666;">Formation Professionnelle Privée · Maroc</div>
+            </div>
+          </div>
+          <a href="https://www.fede.education" target="_blank" style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--navy2);border-radius:5px;text-decoration:none;">
+            <div style="width:30px;height:30px;background:var(--burg);border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-world" style="font-size:14px;color:var(--gold)"></i></div>
+            <div>
+              <div style="font-size:11.5px;font-weight:700;color:#fff;">Réseau FEDE</div>
+              <div style="font-size:10.5px;color:rgba(255,255,255,0.5);">560 écoles · 44 pays</div>
+            </div>
+            <i class="ti ti-external-link" style="font-size:11px;color:var(--gold);margin-left:auto;opacity:0.7"></i>
+          </a>
+        </div>
+      </div>
+
+      <a href="pre-inscription.html" class="btn-primary" style="justify-content:center;padding:14px;">
+        <i class="ti ti-pencil" style="font-size:15px"></i>
+        Déposer ma candidature
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+        <img src="imiplogo.png" alt="IMIP Logo" class="site-logo-footer">
+        <div style="display:flex;flex-direction:column;line-height:1.2;">
+          <div class="bname" style="font-size:18px">IMIP</div>
+          <div style="font-size:9px;letter-spacing:1.5px;color:rgba(255,255,255,0.45);text-transform:uppercase;">Kénitra · Maroc</div>
+        </div>
+      </div>
+      <div class="footer-sub">Institut privé de business & management et informatique — Kénitra, Maroc.</div>
+      <div class="social-row">
+        <a class="soc" href="https://web.facebook.com/imipkenitra/" target="_blank"><i class="ti ti-brand-facebook" style="font-size:14px"></i></a>
+        <a class="soc" href="https://www.instagram.com/imip_kenitra/" target="_blank"><i class="ti ti-brand-instagram" style="font-size:14px"></i></a>
+        <a class="soc" href="#"><i class="ti ti-brand-linkedin" style="font-size:14px"></i></a>
+        <a class="soc" href="#"><i class="ti ti-brand-youtube" style="font-size:14px"></i></a>
+      </div>
+    </div>
+    <div><div class="fcol-title">Accès rapide</div><ul class="flinks"><li><a href="index.html" style="color:inherit;text-decoration:none">Accueil</a></li><li><a href="imip.html" style="color:inherit;text-decoration:none">IMIP</a></li><li><a href="formations.html" style="color:inherit;text-decoration:none">Formations</a></li><li><a href="pre-inscription.html" style="color:inherit;text-decoration:none">Pré-inscription</a></li><li><a href="contact.html" style="color:inherit;text-decoration:none">Contactez-nous</a></li></ul></div>
+    <div><div class="fcol-title">Nos filières</div><ul class="flinks"><li><a href="technicien-specialise.html" style="color:inherit;text-decoration:none">Technicien Spécialisé</a></li><li><a href="licence-professionnelle.html" style="color:inherit;text-decoration:none">Licence Professionnelle</a></li><li><a href="master.html" style="color:inherit;text-decoration:none">Master</a></li></ul></div>
+    <div>
+      <div class="fcol-title">Contact</div>
+      <ul class="fcontact">
+        <li><i class="ti ti-map-pin" style="font-size:13px;color:#c99c42;flex-shrink:0;margin-top:2px"></i>Rue Houssein Haykal, Résidence Nada 3, Kénitra</li>
+        <li><i class="ti ti-phone" style="font-size:13px;color:#c99c42;flex-shrink:0"></i>+212 668 33 14 86</li>
+        <li><i class="ti ti-mail" style="font-size:13px;color:#c99c42;flex-shrink:0"></i>imip.institut@gmail.com</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 <span class="g">Institut IMIP</span> — Tous droits réservés</span>
+    <span>Kénitra, Maroc</span>
+  </div>
+</footer>
+</body>
+</html>

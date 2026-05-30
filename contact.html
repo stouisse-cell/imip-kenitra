@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contactez-nous — Institut IMIP Kénitra</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+  <style>
+    .page-hero {
+      position: relative;
+      min-height: 600px;
+      background:
+        
+        url("herocontact.png") center center / cover no-repeat;
+      align-items: stretch;
+    }
+    .page-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0));
+      pointer-events: none;
+    }
+    .ph-left, .ph-right { position: relative; z-index: 1; }
+    .ph-title, .ph-sub { color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+    .ph-badge { box-shadow: 0 18px 34px rgba(0,0,0,0.2); }
+
+    /* Contact grid */
+    .ct-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; }
+
+    /* Info cards */
+    .info-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.75rem; }
+    .info-card {
+      background: var(--white); border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.08); padding: 1.25rem;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .info-card-icon {
+      width: 40px; height: 40px; background: var(--navy);
+      border-radius: 7px; display: flex; align-items: center; justify-content: center;
+    }
+    .info-card-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--burg); font-weight: 700; }
+    .info-card-value { font-size: 14px; font-weight: 600; color: var(--navy); line-height: 1.4; }
+    .info-card-sub   { font-size: 12px; color: #777; }
+
+    /* Map box */
+    .map-embed {
+      width: 100%; height: 260px; background: var(--navy2);
+      border-radius: 8px; overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.08);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 10px;
+    }
+    .map-embed span { font-size: 12px; color: rgba(255,255,255,0.4); }
+    .map-embed iframe { width: 100%; height: 100%; border: none; }
+
+    /* Hours */
+    .hours-table { width: 100%; }
+    .hours-table tr { border-bottom: 1px solid rgba(0,0,0,0.06); }
+    .hours-table tr:last-child { border-bottom: none; }
+    .hours-table td { padding: 9px 0; font-size: 13px; }
+    .hours-table td:first-child { color: #444; }
+    .hours-table td:last-child { text-align: right; font-weight: 600; color: var(--navy); }
+    .open  { color: #2a7a3b !important; }
+    .closed{ color: #c0392b !important; }
+
+    /* Form */
+    .ct-form-wrap {
+      background: var(--white); border-radius: 10px;
+      border: 1px solid rgba(0,0,0,0.08); overflow: hidden;
+    }
+    .ct-form-head {
+      background: var(--navy2); padding: 1.5rem 2rem;
+      border-bottom: 3px solid var(--gold);
+    }
+    .ct-form-title { font-family: 'DM Serif Display', serif; font-size: 20px; color: #fff; margin-bottom: 4px; }
+    .ct-form-sub   { font-size: 12px; color: rgba(255,255,255,0.6); }
+    .ct-form-body  { padding: 2rem; }
+
+    .f-group  { margin-bottom: 1.2rem; }
+    .f-label  { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--navy); margin-bottom: 6px; }
+    .f-input, .f-select, .f-textarea {
+      width: 100%; background: var(--cream); border: 1.5px solid rgba(0,0,0,0.1);
+      border-radius: 5px; padding: 11px 14px; color: var(--navy);
+      font-family: 'DM Sans', sans-serif; font-size: 13.5px;
+      outline: none; transition: border-color .2s, background .2s;
+    }
+    .f-input:focus, .f-select:focus, .f-textarea:focus { border-color: var(--navy); background: #fff; }
+    .f-input::placeholder, .f-textarea::placeholder { color: #aaa; }
+    .f-select { color: #666; cursor: pointer; }
+    .f-textarea { resize: vertical; min-height: 120px; }
+    .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .ct-submit {
+      width: 100%; background: var(--navy); border: none; color: #fff;
+      font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase; padding: 14px;
+      border-radius: 6px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; transition: background .15s; margin-top: 1.5rem;
+    }
+    .ct-submit:hover { background: var(--burg); }
+
+    /* Social section */
+    .social-big { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .soc-btn {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 18px; border-radius: 7px;
+      background: var(--cream); border: 1px solid rgba(0,0,0,0.1);
+      text-decoration: none; font-size: 13px; font-weight: 600; color: var(--navy);
+      transition: all .15s;
+    }
+    .soc-btn:hover { background: var(--navy); color: #fff; }
+    .soc-btn i { font-size: 18px; }
+
+    /* FAQ mini */
+    .faq-mini { display: flex; flex-direction: column; gap: 0; }
+    .faq-q {
+      padding: 14px 0; border-bottom: 1px solid rgba(0,0,0,0.08);
+      font-size: 13.5px; font-weight: 600; color: var(--navy);
+      display: flex; align-items: flex-start; gap: 10px; cursor: pointer;
+    }
+    .faq-q::before { content: 'Q.'; color: var(--burg); font-weight: 700; flex-shrink: 0; }
+    .faq-a { font-size: 13px; color: #555; line-height: 1.7; padding: 8px 0 14px 22px; border-bottom: 1px solid rgba(0,0,0,0.04); }
+
+    @media (max-width: 900px) {
+      .ct-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .info-cards { grid-template-columns: 1fr; }
+      .f-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nb">
+    <img src="imiplogo.png" alt="IMIP Logo" class="site-logo">
+    <div style="display:flex;flex-direction:column;justify-content:center;line-height:1.2;">
+      <div class="bname">IMIP</div>
+      <div class="bsub">Business · Management · Informatique</div>
+    </div>
+  </div>
+  <button class="nav-toggle" onclick="this.nextElementSibling.classList.toggle('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nl">
+    <a href="index.html"><i class="ti ti-home" style="font-size:12px;vertical-align:-1px"></i> Accueil</a>
+    <a href="formations.html">Formations</a>
+    <a href="technicien-specialise.html">Technicien Spécialisé</a>
+    <a href="licence-professionnelle.html">Licence Pro</a>
+    <a href="master.html">Master</a>
+    <a href="imip.html">IMIP</a>
+    <a href="contact.html" class="on">Contact</a>
+    <a href="pre-inscription.html" class="cta"><i class="ti ti-user-plus" style="font-size:13px"></i> Pré-inscription</a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="ph-left">
+    <div class="hero-box">
+      <div class="ph-breadcrumb">
+      <a href="index.html">Accueil</a>
+      <i class="ti ti-chevron-right" style="font-size:11px"></i>
+      Contactez-nous
+    </div>
+      <h1 class="ph-title">Nous <em>contacter</em></h1>
+      <p class="ph-sub">Une question sur nos formations ? Vous souhaitez visiter l'institut ? Notre équipe est disponible pour vous répondre par téléphone, email ou WhatsApp.</p>
+    <div class="hero-chips">
+      <span class="hero-chip"><i class="ti ti-map-pin"></i> Rue Houssein Haykal, Kénitra</span>
+      <span class="hero-chip"><i class="ti ti-phone"></i> +212 668 33 14 86</span>
+      <span class="hero-chip"><i class="ti ti-mail"></i> imip.institut@gmail.com</span>
+      <span class="hero-chip gold"><i class="ti ti-clock"></i> Lun–Ven · 8h–18h</span>
+    
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a href="pre-inscription.html" class="btn-primary"><i class="ti ti-user-plus" style="font-size:13px"></i> Pré-inscription</a>
+      <a href="formations.html" class="btn-outline">Nos formations</a>
+    </div>
+    </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- CREDENTIALS BAR -->
+<div style="background:var(--navy);border-top:1px solid rgba(212,168,67,0.2);border-bottom:1px solid rgba(212,168,67,0.2);padding:14px 2.5rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap;">
+  <div style="font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.5);font-weight:600;flex-shrink:0;">Accréditations :</div>
+  <div style="display:flex;align-items:center;gap:10px;padding:9px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(212,168,67,0.2);border-radius:6px;">
+    <div style="width:32px;height:32px;background:#981116;border-radius:50%;border:2px solid #c99c42;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-rosette" style="font-size:15px;color:#c99c42"></i></div>
+    <div><div style="font-size:11px;font-weight:700;color:#fff;">Établissement Accrédité</div><div style="font-size:9.5px;color:rgba(255,255,255,0.5);margin-top:1px;">Formation Professionnelle Privée · Maroc</div></div>
+  </div>
+  <div style="width:1px;height:32px;background:rgba(212,168,67,0.2);flex-shrink:0;"></div>
+  <a href="https://www.fede.education" target="_blank" style="display:flex;align-items:center;gap:10px;padding:9px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(212,168,67,0.2);border-radius:6px;text-decoration:none;">
+    <div style="width:32px;height:32px;background:#981116;border-radius:50%;border:2px solid #c99c42;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-world" style="font-size:15px;color:#c99c42"></i></div>
+    <div><div style="font-size:11px;font-weight:700;color:#fff;">Réseau FEDE</div><div style="font-size:9.5px;color:rgba(255,255,255,0.5);margin-top:1px;">560 écoles · 44 pays · Conseil de l'Europe</div></div>
+    <i class="ti ti-external-link" style="font-size:11px;color:#c99c42;opacity:0.6;margin-left:2px"></i>
+  </a>
+</div>
+
+<!-- MAIN CONTENT -->
+<section class="sec sec-cream">
+  <div class="ct-grid">
+
+    <!-- LEFT: infos + map + hours -->
+    <div>
+      <div class="sec-head" style="margin-bottom:1.5rem">
+        <div class="sec-ey burg">Coordonnées</div>
+        <div class="sec-title dark">Retrouvez-nous</div>
+        <div class="sec-div burg"></div>
+      </div>
+
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="info-card-icon"><i class="ti ti-map-pin" style="font-size:20px;color:#c99c42"></i></div>
+          <div>
+            <div class="info-card-label">Adresse</div>
+            <div class="info-card-value">Rue Houssein Haykal, Résidence Nada 3, Bureau 1</div>
+            <div class="info-card-sub">Kénitra, Maroc</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon"><i class="ti ti-phone" style="font-size:20px;color:#c99c42"></i></div>
+          <div>
+            <div class="info-card-label">Téléphone</div>
+            <div class="info-card-value">+212 668 33 14 86</div>
+            <div class="info-card-sub">Lun–Sam, 9h–18h</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon"><i class="ti ti-mail" style="font-size:20px;color:#c99c42"></i></div>
+          <div>
+            <div class="info-card-label">Email</div>
+            <div class="info-card-value">imip.institut@gmail.com</div>
+            <div class="info-card-sub">Réponse sous 48h</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon"><i class="ti ti-brand-whatsapp" style="font-size:20px;color:#c99c42"></i></div>
+          <div>
+            <div class="info-card-label">WhatsApp</div>
+            <div class="info-card-value">+212 668 33 14 86</div>
+            <div class="info-card-sub">Disponible en journée</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAP -->
+      <div class="map-embed" style="margin-bottom:1.75rem;padding:0;overflow:hidden;">
+        <iframe
+          src="https://maps.google.com/maps?q=Rue+Houssein+Haykal+R%C3%A9sidence+Nada+K%C3%A9nitra+Maroc&output=embed&z=15"
+          width="100%" height="100%" style="border:none;" allowfullscreen
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="IMIP Kénitra sur Google Maps">
+        </iframe>
+      </div>
+
+      <!-- HOURS -->
+      <div class="card" style="margin-bottom:1.75rem;">
+        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--burg);font-weight:700;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(0,0,0,0.08);">
+          <i class="ti ti-clock" style="font-size:13px;vertical-align:-1px"></i> Horaires d'ouverture
+        </div>
+        <table class="hours-table">
+          <tr><td>Lundi</td><td class="open">9h00 – 18h00</td></tr>
+          <tr><td>Mardi</td><td class="open">9h00 – 18h00</td></tr>
+          <tr><td>Mercredi</td><td class="open">9h00 – 18h00</td></tr>
+          <tr><td>Jeudi</td><td class="open">9h00 – 18h00</td></tr>
+          <tr><td>Vendredi</td><td class="open">9h00 – 17h00</td></tr>
+          <tr><td>Samedi</td><td class="open">9h00 – 13h00</td></tr>
+          <tr><td>Dimanche</td><td class="closed">Fermé</td></tr>
+        </table>
+      </div>
+
+      <!-- SOCIAL -->
+      <div>
+        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--burg);font-weight:700;margin-bottom:12px;">Suivez-nous</div>
+        <div class="social-big">
+          <a href="https://web.facebook.com/imipkenitra/" target="_blank" class="soc-btn">
+            <i class="ti ti-brand-facebook" style="color:#1877f2"></i> Facebook
+          </a>
+          <a href="https://www.instagram.com/imip_kenitra/" target="_blank" class="soc-btn">
+            <i class="ti ti-brand-instagram" style="color:#e1306c"></i> Instagram
+          </a>
+          <a href="#" class="soc-btn">
+            <i class="ti ti-brand-linkedin" style="color:#0a66c2"></i> LinkedIn
+          </a>
+          <a href="#" class="soc-btn">
+            <i class="ti ti-brand-youtube" style="color:#ff0000"></i> YouTube
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: form + FAQ -->
+    <div>
+      <div class="ct-form-wrap" style="margin-bottom:2rem;">
+        <div class="ct-form-head">
+          <div class="ct-form-title">Envoyez-nous un message</div>
+          <div class="ct-form-sub">Nous répondons à toutes les demandes dans un délai de 48 heures.</div>
+        </div>
+        <div class="ct-form-body">
+          <form action="#" method="POST">
+            <div class="f-row">
+              <div class="f-group">
+                <label class="f-label">Nom complet</label>
+                <input type="text" name="nom" class="f-input" placeholder="Votre nom" required>
+              </div>
+              <div class="f-group">
+                <label class="f-label">Email</label>
+                <input type="email" name="email" class="f-input" placeholder="exemple@email.com" required>
+              </div>
+            </div>
+            <div class="f-row">
+              <div class="f-group">
+                <label class="f-label">Téléphone</label>
+                <input type="tel" name="tel" class="f-input" placeholder="+212 6XX XX XX XX">
+              </div>
+              <div class="f-group">
+                <label class="f-label">Sujet</label>
+                <select name="sujet" class="f-select">
+                  <option value="" disabled selected>Choisir</option>
+                  <option>Renseignements sur les formations</option>
+                  <option>Pré-inscription</option>
+                  <option>Visite de l'institut</option>
+                  <option>Partenariat entreprise</option>
+                  <option>Autre</option>
+                </select>
+              </div>
+            </div>
+            <div class="f-group">
+              <label class="f-label">Message</label>
+              <textarea name="message" class="f-textarea" placeholder="Votre message…" required></textarea>
+            </div>
+            <button type="submit" class="ct-submit">
+              <i class="ti ti-send" style="font-size:16px"></i>
+              Envoyer le message
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="card">
+        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--burg);font-weight:700;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid rgba(0,0,0,0.08);">
+          Questions fréquentes
+        </div>
+        <div class="faq-mini">
+          <div>
+            <div class="faq-q">Quand débutent les cours à l'IMIP ?</div>
+            <div class="faq-a">Les rentrées ont généralement lieu en septembre. Contactez-nous pour connaître les dates exactes de la prochaine rentrée.</div>
+          </div>
+          <div>
+            <div class="faq-q">Peut-on visiter l'institut avant de s'inscrire ?</div>
+            <div class="faq-a">Oui, nous organisons des journées portes ouvertes. Vous pouvez aussi nous appeler pour convenir d'une visite individuelle.</div>
+          </div>
+          <div>
+            <div class="faq-q">Quels sont les frais de scolarité ?</div>
+            <div class="faq-a">Les frais varient selon la filière. Contactez-nous directement par téléphone ou email pour obtenir une information personnalisée.</div>
+          </div>
+          <div style="border-bottom:none">
+            <div class="faq-q">Proposez-vous des facilités de paiement ?</div>
+            <div class="faq-a">Oui, des plans de paiement échelonné sont disponibles. Notre équipe administrative vous guidera selon votre situation.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+        <img src="imiplogo.png" alt="IMIP Logo" class="site-logo-footer">
+        <div style="display:flex;flex-direction:column;line-height:1.2;">
+          <div class="bname" style="font-size:18px">IMIP</div>
+          <div style="font-size:9px;letter-spacing:1.5px;color:rgba(255,255,255,0.45);text-transform:uppercase;">Kénitra · Maroc</div>
+        </div>
+      </div>
+      <div class="footer-sub">Institut privé de business & management et informatique — Kénitra, Maroc.</div>
+      <div class="social-row">
+        <a class="soc" href="https://web.facebook.com/imipkenitra/" target="_blank"><i class="ti ti-brand-facebook" style="font-size:14px"></i></a>
+        <a class="soc" href="https://www.instagram.com/imip_kenitra/" target="_blank"><i class="ti ti-brand-instagram" style="font-size:14px"></i></a>
+        <a class="soc" href="#"><i class="ti ti-brand-linkedin" style="font-size:14px"></i></a>
+        <a class="soc" href="#"><i class="ti ti-brand-youtube" style="font-size:14px"></i></a>
+      </div>
+    </div>
+    <div><div class="fcol-title">Accès rapide</div><ul class="flinks"><li><a href="index.html" style="color:inherit;text-decoration:none">Accueil</a></li><li><a href="imip.html" style="color:inherit;text-decoration:none">IMIP</a></li><li><a href="formations.html" style="color:inherit;text-decoration:none">Formations</a></li><li><a href="pre-inscription.html" style="color:inherit;text-decoration:none">Pré-inscription</a></li><li><a href="contact.html" style="color:inherit;text-decoration:none">Contactez-nous</a></li></ul></div>
+    <div><div class="fcol-title">Nos filières</div><ul class="flinks"><li><a href="technicien-specialise.html" style="color:inherit;text-decoration:none">Technicien Spécialisé</a></li><li><a href="licence-professionnelle.html" style="color:inherit;text-decoration:none">Licence Professionnelle</a></li><li><a href="master.html" style="color:inherit;text-decoration:none">Master</a></li></ul></div>
+    <div>
+      <div class="fcol-title">Contact</div>
+      <ul class="fcontact">
+        <li><i class="ti ti-map-pin" style="font-size:13px;color:#c99c42;flex-shrink:0;margin-top:2px"></i>Rue Houssein Haykal, Résidence Nada 3, Kénitra</li>
+        <li><i class="ti ti-phone" style="font-size:13px;color:#c99c42;flex-shrink:0"></i>+212 668 33 14 86</li>
+        <li><i class="ti ti-mail" style="font-size:13px;color:#c99c42;flex-shrink:0"></i>imip.institut@gmail.com</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 <span class="g">Institut IMIP</span> — Tous droits réservés</span>
+    <span>Kénitra, Maroc</span>
+  </div>
+</footer>
+</body>
+</html>

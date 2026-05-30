@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master — Institut IMIP Kénitra</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+  <style>
+    .detail-grid { display: grid; grid-template-columns: 1fr 340px; gap: 2.5rem; align-items: start; }
+    .page-hero {
+      position: relative;
+      min-height: 600px;
+      background:
+        url("heromaster.png") center bottom / cover no-repeat;
+      align-items: stretch;
+    }
+    .page-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0));
+      pointer-events: none;
+    }
+    .ph-left, .ph-right { position: relative; z-index: 1; }
+    .ph-title, .ph-sub { color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+    .ph-badge { box-shadow: 0 18px 34px rgba(0,0,0,0.2); }
+    .sidebar { display: flex; flex-direction: column; gap: 1.25rem; }
+    .sidebar-card { background: var(--white); border-radius: 8px; border: 1px solid rgba(0,0,0,0.09); overflow: hidden; }
+    .sidebar-card-head { background: var(--navy2); padding: 14px 18px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 700; border-bottom: 2px solid var(--gold); }
+    .sidebar-card-body { padding: 1.25rem; }
+    .info-row-s { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid rgba(0,0,0,0.07); font-size: 13px; }
+    .info-row-s:last-child { border-bottom: none; }
+    .info-row-s .lbl { color: #666; display: flex; align-items: center; gap: 7px; }
+    .info-row-s .val { font-weight: 600; color: var(--navy); }
+    .badge-burg { background: var(--burg); color: #fff; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 3px; }
+    .badge-gold { background: var(--gold); color: var(--navy); font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 3px; }
+    .module-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .module-item { background: var(--cream); border-radius: 5px; border-left: 3px solid var(--gold); padding: 10px 12px; font-size: 12.5px; color: var(--navy); font-weight: 500; line-height: 1.35; }
+    .module-sem { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-top: 2px; }
+    .comp-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .comp-list li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; background: var(--navy2); border-radius: 6px; font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.5; }
+    .comp-ico { width: 28px; height: 28px; background: var(--burg); border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .debouche-card { background: var(--white); border-radius: 8px; border: 1px solid rgba(0,0,0,0.08); padding: 1.25rem; display: flex; align-items: flex-start; gap: 12px; }
+    .deb-ico { width: 40px; height: 40px; background: var(--navy2); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .deb-title { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+    .deb-desc  { font-size: 12px; color: #666; line-height: 1.5; }
+    .prestige-banner {
+      background: var(--navy); border: 1px solid var(--gold);
+      border-radius: 10px; padding: 2rem;
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 1px;
+      overflow: hidden;
+    }
+    .prestige-item { text-align: center; padding: 1.25rem 1rem; }
+    .prestige-item:not(:last-child) { border-right: 1px solid var(--border); }
+    .prestige-num { font-family: 'DM Serif Display', serif; font-size: 32px; color: var(--gold2); margin-bottom: 4px; }
+    .prestige-lbl { font-size: 11px; color: rgba(255,255,255,0.6); letter-spacing: 1px; text-transform: uppercase; }
+    .cta-banner { background: var(--gold); border-radius: 10px; padding: 2.5rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+    .cta-banner-title { font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--navy); margin-bottom: 6px; }
+    .cta-banner-sub { font-size: 13px; color: rgba(13,27,75,0.7); line-height: 1.6; }
+    .cta-banner-btns { display: flex; gap: 10px; flex-shrink: 0; }
+    .btn-navy { display: inline-flex; align-items: center; gap: 8px; background: var(--navy); color: #fff; border: none; padding: 12px 24px; font-family: 'DM Sans',sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; border-radius: 5px; cursor: pointer; text-decoration: none; }
+    .btn-navy:hover { background: var(--navy2); }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nb">
+    <img src="imiplogo.png" alt="IMIP Logo" class="site-logo">
+    <div style="display:flex;flex-direction:column;justify-content:center;line-height:1.2;">
+      <div class="bname">IMIP</div>
+      <div class="bsub">Business · Management · Informatique</div>
+    </div>
+  </div>
+  <button class="nav-toggle" onclick="this.nextElementSibling.classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="nl">
+    <a href="index.html"><i class="ti ti-home" style="font-size:12px;vertical-align:-1px"></i> Accueil</a>
+    <a href="formations.html">Formations</a>
+    <a href="technicien-specialise.html">Technicien Spécialisé</a>
+    <a href="licence-professionnelle.html">Licence Pro</a>
+    <a href="master.html" class="on">Master</a>
+    <a href="imip.html">IMIP</a>
+    <a href="contact.html">Contact</a>
+    <a href="pre-inscription.html" class="cta"><i class="ti ti-user-plus" style="font-size:13px"></i> Pré-inscription</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-left">
+    <div class="hero-box">
+      <div class="ph-breadcrumb">
+      <a href="index.html">Accueil</a>
+      <i class="ti ti-chevron-right" style="font-size:11px"></i>
+      <a href="formations.html">Formations</a>
+      <i class="ti ti-chevron-right" style="font-size:11px"></i>
+      Master
+    </div>
+      <h1 class="ph-title"><em>Master</em> IMIP</h1>
+      <p class="ph-sub">Diplôme de niveau Bac+5 — le plus haut niveau de formation proposé par l'IMIP. Accédez à des emplois de haute responsabilité et à des postes de direction, d'expertise ou de conseil.</p>
+    <div class="hero-chips">
+      <span class="hero-chip"><i class="ti ti-calendar"></i> 5 ans</span>
+      <span class="hero-chip"><i class="ti ti-certificate"></i> Bac+5 · M2</span>
+      <span class="hero-chip"><i class="ti ti-layout-grid"></i> 4 spécialités</span>
+      <span class="hero-chip gold"><i class="ti ti-chart-line"></i> 90% insertion</span>
+      <span class="hero-chip"><i class="ti ti-world"></i> Réseau FEDE</span>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a href="pre-inscription.html" class="btn-primary"><i class="ti ti-pencil" style="font-size:13px"></i> Pré-inscription</a>
+      <a href="contact.html" class="btn-outline">Nous contacter</a>
+    </div>
+    </div>
+    </div>
+    </div>
+  </div></div>
+</div>
+
+
+<!-- CREDENTIALS BAR -->
+<div style="background:var(--navy);border-top:1px solid rgba(212,168,67,0.2);border-bottom:1px solid rgba(212,168,67,0.2);padding:14px 2.5rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap;">
+  <div style="font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.5);font-weight:600;flex-shrink:0;">Accréditations :</div>
+  <div style="display:flex;align-items:center;gap:10px;padding:9px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(212,168,67,0.2);border-radius:6px;">
+    <div style="width:32px;height:32px;background:#981116;border-radius:50%;border:2px solid #c99c42;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-rosette" style="font-size:15px;color:#c99c42"></i></div>
+    <div><div style="font-size:11px;font-weight:700;color:#fff;">Établissement Accrédité</div><div style="font-size:9.5px;color:rgba(255,255,255,0.5);margin-top:1px;">Formation Professionnelle Privée · Maroc</div></div>
+  </div>
+  <div style="width:1px;height:32px;background:rgba(212,168,67,0.2);flex-shrink:0;"></div>
+  <a href="https://www.fede.education" target="_blank" style="display:flex;align-items:center;gap:10px;padding:9px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(212,168,67,0.2);border-radius:6px;text-decoration:none;">
+    <div style="width:32px;height:32px;background:#981116;border-radius:50%;border:2px solid #c99c42;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-world" style="font-size:15px;color:#c99c42"></i></div>
+    <div><div style="font-size:11px;font-weight:700;color:#fff;">Réseau FEDE</div><div style="font-size:9.5px;color:rgba(255,255,255,0.5);margin-top:1px;">560 écoles · 44 pays · Conseil de l'Europe</div></div>
+    <i class="ti ti-external-link" style="font-size:11px;color:#c99c42;opacity:0.6;margin-left:2px"></i>
+  </a>
+</div>
+
+<section class="sec sec-cream">
+  <div class="detail-grid">
+    <div>
+
+      <!-- Prestige stats -->
+      <div class="prestige-banner" style="margin-bottom:2.5rem">
+        <div class="prestige-item"><div class="prestige-num">Bac+5</div><div class="prestige-lbl">Niveau national</div></div>
+        <div class="prestige-item"><div class="prestige-num">10</div><div class="prestige-lbl">Semestres</div></div>
+        <div class="prestige-item"><div class="prestige-num">90%</div><div class="prestige-lbl">Taux d'insertion</div></div>
+      </div>
+
+      <div style="margin-bottom:2.5rem">
+        <div class="sec-head" style="margin-bottom:1.25rem">
+          <div class="sec-ey burg">Présentation</div>
+          <div class="sec-title dark">À propos de la formation</div>
+          <div class="sec-div burg"></div>
+        </div>
+        <p style="font-size:14px;color:#444;line-height:1.8;margin-bottom:12px;">
+          Le Master IMIP est un diplôme de niveau Bac+5 représentant le sommet du parcours académique proposé par l'institut. Il vise à former des cadres supérieurs, experts et futurs dirigeants capables de relever les défis complexes des entreprises modernes.
+        </p>
+        <p style="font-size:14px;color:#444;line-height:1.8;">
+          Le programme conjugue une formation académique pointue, des études de cas réels, des séminaires avec des professionnels en exercice, et un stage de fin d'études donnant lieu à la rédaction d'un mémoire de recherche appliquée.
+        </p>
+      </div>
+
+      <div style="margin-bottom:2.5rem">
+        <div class="sec-head" style="margin-bottom:1.25rem">
+          <div class="sec-ey burg">Programme</div>
+          <div class="sec-title dark">Modules enseignés</div>
+          <div class="sec-div burg"></div>
+        </div>
+        <div class="module-grid">
+          <div class="module-item">Management stratégique & gouvernance<div class="module-sem">Semestre 7–8</div></div>
+          <div class="module-item">Finance d'entreprise avancée & marchés financiers<div class="module-sem">Semestre 7–9</div></div>
+          <div class="module-item">Systèmes d'information avancés & transformation digitale<div class="module-sem">Semestre 7–8</div></div>
+          <div class="module-item">Économie internationale & mondialisation<div class="module-sem">Semestre 7</div></div>
+          <div class="module-item">Droit des sociétés & droit international des affaires<div class="module-sem">Semestre 7–8</div></div>
+          <div class="module-item">Audit, contrôle de gestion & reporting<div class="module-sem">Semestre 8–9</div></div>
+          <div class="module-item">Entrepreneuriat, innovation & création d'entreprise<div class="module-sem">Semestre 8–9</div></div>
+          <div class="module-item">Leadership, management d'équipe & conduite du changement<div class="module-sem">Semestre 8–10</div></div>
+          <div class="module-item">Business Intelligence, Data Analytics & décision<div class="module-sem">Semestre 9–10</div></div>
+          <div class="module-item">Marketing stratégique & management de la marque<div class="module-sem">Semestre 9</div></div>
+          <div class="module-item">Gestion de la chaîne logistique & supply chain avancée<div class="module-sem">Semestre 9</div></div>
+          <div class="module-item">Méthodologie de recherche & séminaires professionnels<div class="module-sem">Semestre 9–10</div></div>
+          <div class="module-item">Anglais des affaires avancé & négociation internationale<div class="module-sem">Semestre 7–10</div></div>
+          <div class="module-item">Mémoire de recherche & stage de fin d'études<div class="module-sem">Semestre 9–10</div></div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:2.5rem">
+        <div class="sec-head" style="margin-bottom:1.25rem">
+          <div class="sec-ey burg">Compétences</div>
+          <div class="sec-title dark">Ce que vous apprendrez</div>
+          <div class="sec-div burg"></div>
+        </div>
+        <ul class="comp-list">
+          <li>
+            <div class="comp-ico"><i class="ti ti-crown" style="font-size:15px;color:#efcf86"></i></div>
+            Piloter des stratégies d'entreprise et prendre des décisions complexes dans des environnements incertains.
+          </li>
+          <li>
+            <div class="comp-ico"><i class="ti ti-network" style="font-size:15px;color:#efcf86"></i></div>
+            Gérer des équipes pluridisciplinaires, développer le leadership et accompagner le changement organisationnel.
+          </li>
+          <li>
+            <div class="comp-ico"><i class="ti ti-device-analytics" style="font-size:15px;color:#efcf86"></i></div>
+            Exploiter les données et les outils d'intelligence d'affaires pour optimiser les performances de l'organisation.
+          </li>
+          <li>
+            <div class="comp-ico"><i class="ti ti-bulb" style="font-size:15px;color:#efcf86"></i></div>
+            Concevoir et lancer des projets entrepreneuriaux innovants à fort impact sur le marché.
+          </li>
+        </ul>
+      </div>
+
+      <div style="margin-bottom:2.5rem">
+        <div class="sec-head" style="margin-bottom:1.25rem">
+          <div class="sec-ey burg">Débouchés</div>
+          <div class="sec-title dark">Métiers accessibles</div>
+          <div class="sec-div burg"></div>
+        </div>
+        <div class="g2">
+          <div class="debouche-card">
+            <div class="deb-ico"><i class="ti ti-building-skyscraper" style="font-size:20px;color:#c99c42"></i></div>
+            <div><div class="deb-title">Directeur général / Directeur de BU</div><div class="deb-desc">Direction d'équipes et pilotage de la stratégie globale d'une organisation ou d'une unité.</div></div>
+          </div>
+          <div class="debouche-card">
+            <div class="deb-ico"><i class="ti ti-device-analytics" style="font-size:20px;color:#c99c42"></i></div>
+            <div><div class="deb-title">Consultant en stratégie & management</div><div class="deb-desc">Accompagnement d'entreprises dans leurs transformations organisationnelles et décisions stratégiques.</div></div>
+          </div>
+          <div class="debouche-card">
+            <div class="deb-ico"><i class="ti ti-report-money" style="font-size:20px;color:#c99c42"></i></div>
+            <div><div class="deb-title">Directeur financier (DAF)</div><div class="deb-desc">Pilotage de la stratégie financière, trésorerie, reporting et relations avec les investisseurs.</div></div>
+          </div>
+          <div class="debouche-card">
+            <div class="deb-ico"><i class="ti ti-users" style="font-size:20px;color:#c99c42"></i></div>
+            <div><div class="deb-title">Directeur des ressources humaines</div><div class="deb-desc">Définition et mise en œuvre de la politique RH, GPEC et développement des talents.</div></div>
+          </div>
+          <div class="debouche-card">
+            <div class="deb-ico"><i class="ti ti-chart-dots" style="font-size:20px;color:#c99c42"></i></div>
+            <div><div class="deb-title">Responsable Business Intelligence & Data</div><div class="deb-desc">Exploitation des données et tableaux de bord décisionnels pour optimiser la performance.</div></div>
+          </div>
+          <div class="debouche-card">
+            <div class="deb-ico"><i class="ti ti-truck" style="font-size:20px;color:#c99c42"></i></div>
+            <div><div class="deb-title">Directeur supply chain & logistique</div><div class="deb-desc">Supervision de la chaîne logistique globale, optimisation des flux et des coûts opérationnels.</div></div>
+          </div>
+          <div class="debouche-card">
+            <div class="deb-ico"><i class="ti ti-bulb" style="font-size:20px;color:#c99c42"></i></div>
+            <div><div class="deb-title">Entrepreneur / Fondateur de startup</div><div class="deb-desc">Création et développement d'entreprises innovantes sur le marché marocain et international.</div></div>
+          </div>
+          <div class="debouche-card">
+            <div class="deb-ico"><i class="ti ti-school" style="font-size:20px;color:#c99c42"></i></div>
+            <div><div class="deb-title">Doctorat / Enseignant-chercheur</div><div class="deb-desc">Poursuite en recherche académique ou carrière d'enseignant dans l'enseignement supérieur.</div></div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- MOROCCO TO EUROPE PATHWAY -->
+      <div style="margin-bottom:2.5rem;">
+        <div class="sec-head" style="margin-bottom:1.25rem">
+          <div class="sec-ey burg">Mobilité internationale</div>
+          <div class="sec-title dark">Commencez au Maroc, continuez en Europe</div>
+          <div class="sec-div burg"></div>
+        </div>
+        <div style="background:var(--navy2);border-radius:10px;padding:1.75rem 2rem;border:1px solid var(--border);">
+          <div style="display:flex;align-items:center;justify-content:center;gap:1.5rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+            <div style="text-align:center;">
+              <div style="font-size:40px;margin-bottom:6px;">🇲🇦</div>
+              <div style="font-size:11px;font-weight:700;color:#fff;letter-spacing:1px;text-transform:uppercase;">Kénitra</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.5);margin-top:2px;">Commencer ici</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+              <div style="width:80px;height:2px;background:linear-gradient(90deg,var(--burg),var(--gold));border-radius:2px;"></div>
+              <div style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:600;">Réseau FEDE</div>
+              <div style="width:80px;height:2px;background:linear-gradient(90deg,var(--gold),var(--burg));border-radius:2px;"></div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:40px;margin-bottom:6px;">🇪🇺</div>
+              <div style="font-size:11px;font-weight:700;color:#fff;letter-spacing:1px;text-transform:uppercase;">Europe</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.5);margin-top:2px;">Continuer là-bas</div>
+            </div>
+          </div>
+          <p style="font-size:13px;color:rgba(255,255,255,0.7);line-height:1.75;text-align:center;max-width:500px;margin:0 auto 1.25rem;">Grâce au réseau <strong style="color:var(--gold);">FEDE</strong>, les étudiants de l'IMIP ont la possibilité de commencer leur formation à Kénitra et de la poursuivre dans l'un des <strong style="color:var(--gold);">560 établissements membres</strong> répartis dans <strong style="color:var(--gold);">44 pays en Europe</strong>.</p>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+            <div style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center;">
+              <div style="font-size:11px;font-weight:700;color:var(--gold2);margin-bottom:3px;">560 écoles</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.5);">Partenaires FEDE</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center;">
+              <div style="font-size:11px;font-weight:700;color:var(--gold2);margin-bottom:3px;">44 pays</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.5);">En Europe & monde</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center;">
+              <div style="font-size:11px;font-weight:700;color:var(--gold2);margin-bottom:3px;">Diplômes reconnus</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.5);">À l'échelle européenne</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-banner">
+        <div>
+          <div class="cta-banner-title">Visez le plus haut niveau</div>
+          <div class="cta-banner-sub">Rejoignez le programme Master IMIP et construisez votre avenir de cadre supérieur.</div>
+        </div>
+        <div class="cta-banner-btns">
+          <a href="pre-inscription.html" class="btn-navy"><i class="ti ti-pencil" style="font-size:14px"></i> S'inscrire</a>
+          <a href="contact.html" class="btn-navy" style="background:rgba(13,27,75,0.15);color:var(--navy);">Nous contacter</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-card-head">Informations clés</div>
+        <div class="sidebar-card-body">
+          <div class="info-row-s"><div class="lbl"><i class="ti ti-calendar" style="font-size:14px;color:var(--burg)"></i> Durée</div><div class="val">5 ans (10 semestres)</div></div>
+          <div class="info-row-s"><div class="lbl"><i class="ti ti-certificate" style="font-size:14px;color:var(--burg)"></i> Diplôme</div><div class="val">Master (M2)</div></div>
+          <div class="info-row-s"><div class="lbl"><i class="ti ti-school" style="font-size:14px;color:var(--burg)"></i> Niveau</div><span class="badge-gold">Bac +5</span></div>
+          <div class="info-row-s"><div class="lbl"><i class="ti ti-book" style="font-size:14px;color:var(--burg)"></i> Condition</div><div class="val">Baccalauréat</div></div>
+          <div class="info-row-s"><div class="lbl"><i class="ti ti-language" style="font-size:14px;color:var(--burg)"></i> Langues</div><div class="val">Français + Anglais</div></div>
+          <div class="info-row-s"><div class="lbl"><i class="ti ti-file-text" style="font-size:14px;color:var(--burg)"></i> Mémoire</div><span class="badge-burg">Obligatoire</span></div>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-head">Spécialités disponibles</div>
+        <div class="sidebar-card-body" style="display:flex;flex-direction:column;gap:8px;">
+          <div style="padding:10px 12px;background:var(--cream);border-radius:5px;border-left:3px solid var(--gold);font-size:13px;font-weight:500;color:var(--navy)">Master en Logistique et Transport</div>
+          <div style="padding:10px 12px;background:var(--cream);border-radius:5px;border-left:3px solid var(--gold);font-size:13px;font-weight:500;color:var(--navy)">Master en Gestion des Ressources Humaines</div>
+          <div style="padding:10px 12px;background:var(--cream);border-radius:5px;border-left:3px solid var(--gold);font-size:13px;font-weight:500;color:var(--navy)">Master en Marketing Digital</div>
+          <div style="padding:10px 12px;background:var(--cream);border-radius:5px;border-left:3px solid var(--gold);font-size:13px;font-weight:500;color:var(--navy)">Master en Finance & Comptabilité</div>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-head">Après le Master</div>
+        <div class="sidebar-card-body">
+          <p style="font-size:12.5px;color:#555;line-height:1.7;margin-bottom:10px">Le Master ouvre les portes à :</p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--navy2);border-radius:5px;">
+              <i class="ti ti-crown" style="font-size:14px;color:var(--gold)"></i>
+              <span style="font-size:12.5px;color:#fff;font-weight:500">Postes de direction</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--navy2);border-radius:5px;">
+              <i class="ti ti-bulb" style="font-size:14px;color:var(--gold)"></i>
+              <span style="font-size:12.5px;color:#fff;font-weight:500">Entrepreneuriat</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--navy2);border-radius:5px;">
+              <i class="ti ti-school" style="font-size:14px;color:var(--gold)"></i>
+              <span style="font-size:12.5px;color:#fff;font-weight:500">Doctorat / Recherche</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="pre-inscription.html" class="btn-gold" style="justify-content:center;padding:14px;">
+        <i class="ti ti-pencil" style="font-size:15px"></i>
+        Déposer ma candidature
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+        <img src="imiplogo.png" alt="IMIP Logo" class="site-logo-footer">
+        <div style="display:flex;flex-direction:column;line-height:1.2;">
+          <div class="bname" style="font-size:18px">IMIP</div>
+          <div style="font-size:9px;letter-spacing:1.5px;color:rgba(255,255,255,0.45);text-transform:uppercase;">Kénitra · Maroc</div>
+        </div>
+      </div>
+      <div class="footer-sub">Institut privé de business & management et informatique — Kénitra, Maroc.</div>
+      <div class="social-row">
+        <a class="soc" href="https://web.facebook.com/imipkenitra/" target="_blank"><i class="ti ti-brand-facebook" style="font-size:14px"></i></a>
+        <a class="soc" href="https://www.instagram.com/imip_kenitra/" target="_blank"><i class="ti ti-brand-instagram" style="font-size:14px"></i></a>
+        <a class="soc" href="#"><i class="ti ti-brand-linkedin" style="font-size:14px"></i></a>
+        <a class="soc" href="#"><i class="ti ti-brand-youtube" style="font-size:14px"></i></a>
+      </div>
+    </div>
+    <div><div class="fcol-title">Accès rapide</div><ul class="flinks"><li><a href="index.html" style="color:inherit;text-decoration:none">Accueil</a></li><li><a href="imip.html" style="color:inherit;text-decoration:none">IMIP</a></li><li><a href="formations.html" style="color:inherit;text-decoration:none">Formations</a></li><li><a href="pre-inscription.html" style="color:inherit;text-decoration:none">Pré-inscription</a></li><li><a href="contact.html" style="color:inherit;text-decoration:none">Contactez-nous</a></li></ul></div>
+    <div><div class="fcol-title">Nos filières</div><ul class="flinks"><li><a href="technicien-specialise.html" style="color:inherit;text-decoration:none">Technicien Spécialisé</a></li><li><a href="licence-professionnelle.html" style="color:inherit;text-decoration:none">Licence Professionnelle</a></li><li><a href="master.html" style="color:inherit;text-decoration:none">Master</a></li></ul></div>
+    <div>
+      <div class="fcol-title">Contact</div>
+      <ul class="fcontact">
+        <li><i class="ti ti-map-pin" style="font-size:13px;color:#c99c42;flex-shrink:0;margin-top:2px"></i>Rue Houssein Haykal, Résidence Nada 3, Kénitra</li>
+        <li><i class="ti ti-phone" style="font-size:13px;color:#c99c42;flex-shrink:0"></i>+212 668 33 14 86</li>
+        <li><i class="ti ti-mail" style="font-size:13px;color:#c99c42;flex-shrink:0"></i>imip.institut@gmail.com</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 <span class="g">Institut IMIP</span> — Tous droits réservés</span>
+    <span>Kénitra, Maroc</span>
+  </div>
+</footer>
+</body>
+</html>
